@@ -320,10 +320,4 @@ def extract_from_ocr(ocr_data):
     if spatial_tables:
         record["tables"] = spatial_tables
 
-    if ocr_data.get("low_confidence_count", 0) > 0:
-        record["errors"].append(
-            "OCR contains low-confidence text. "
-            "Manual verification recommended."
-        )
-
     return record
