@@ -32,7 +32,7 @@ def validate_input(image_path):
     return image
 
 
-def process_image(image_path, preprocess=True):
+def process_image(image_path, preprocess=True, table_mode="spatial"):
     image = validate_input(image_path)
 
     if preprocess:
@@ -45,6 +45,16 @@ def process_image(image_path, preprocess=True):
         )
 
     record = extract_from_ocr(ocr_result.to_dict())
+
+    if table_mode == "grid":
+        import easyocr
+        from src.table_extraction import extract_grid_table
+
+        reader = easyocr.Reader(["en"], gpu=False)
+        table = extract_grid_table(image, reader)
+
+        if table is not None:
+            record["tables"] = [table]
 
     return record
 
@@ -69,6 +79,11 @@ def main():
     parser.add_argument("image")
     parser.add_argument("--raw", action="store_true")
     parser.add_argument("--output")
+    parser.add_argument(
+        "--table-mode",
+        choices=["spatial", "grid"],
+        default="spatial"
+    )
     parser.add_argument("--ground-truth")
 
     args = parser.parse_args()
@@ -85,7 +100,8 @@ def main():
 
         record = process_image(
             args.image,
-            preprocess=not args.raw
+            preprocess=not args.raw,
+            table_mode=args.table_mode
         )
 
         save_record(record, output_path)

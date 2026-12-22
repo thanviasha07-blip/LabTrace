@@ -69,6 +69,43 @@ def detect_heading(line):
     return None, line
 
 
+def extract_header(raw_text, record):
+    lines = [
+        line.strip()
+        for line in raw_text.splitlines()
+        if line.strip()
+    ]
+
+    date_pattern = (
+        r"\b\d{1,2}\s*"
+        r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)"
+        r"[a-z]*\b"
+    )
+
+    for line in lines[:3]:
+        date_match = re.search(
+            date_pattern, line, re.IGNORECASE
+        )
+
+        if date_match and record["date"] is None:
+            record["date"] = date_match.group()
+
+        title_match = re.match(
+            r"^(?:(?:physics|chemistry|biology)\s+)?"
+            r"lab(?:oratory)?\s+report\s*:\s*(.+)$",
+            line,
+            re.IGNORECASE
+        )
+
+        if title_match:
+            title = title_match.group(1)
+            title = re.sub(
+                date_pattern, "", title,
+                flags=re.IGNORECASE
+            ).strip(" :-")
+
+            if title:
+                record["experiment_name"] = title
 def extract_fields(raw_text):
     record = create_empty_record()
 
@@ -99,15 +136,52 @@ def extract_fields(raw_text):
         elif current_section:
             add_content(record, current_section, line)
 
+    extract_header(raw_text, record)
     record["tables"] = extract_tables(raw_text)
-
     return record
 
+
 def add_content(record, field, content):
+    content = content.strip()
+
+    if not content:
+        return
+
+    # Split equipment into individual items
+    if field == "equipment":
+        items = re.split(r"[,;]", content)
+
+        for item in items:
+            item = item.strip()
+
+            if item:
+                record[field].append(item)
+
+        return
+
+    # Group procedure lines into numbered steps
+    if field == "method":
+        step = re.match(r"^\d+\s*[.)_\-]\s*(.*)$", content)
+
+        if step:
+            record[field].append(step.group(1).strip())
+
+        elif record[field]:
+            record[field][-1] += " " + content
+
+        else:
+            record[field].append(content)
+
+        return
+
+    # Handle other list fields
     if isinstance(record[field], list):
         record[field].append(content)
+
+    # Handle scalar fields
     elif record[field] is None:
         record[field] = content
+
     else:
         record[field] += " " + content
 
