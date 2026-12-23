@@ -139,6 +139,13 @@ def extract_header(raw_text, record):
                 if re.search(r"[A-Za-z]", candidate):
                     record["experiment_name"] = candidate
 
+        quoted = re.match(
+            r'^report\s+on\s+(?:a\s+)?laboratory\s+experiment\s*["“](.+?)["”]\s*$',
+            line, re.I,
+        )
+        if quoted:
+            record["experiment_name"] = quoted.group(1).strip()
+
         prefix, sep, suffix = line.partition(":")
         # Accept a recognizable lab-report label even when one word is noisy.
         tail = normalize_heading(" ".join(prefix.split()[-2:]))
@@ -851,7 +858,7 @@ def _read_regular_grid(rows, start):
     }, used, i
 
 
-def _extract_layout_tables(rows, width):
+def _extract_layout_tables_v4(rows, width):
     # A strong numeric-label header provides evidence for a fixed table width.
     # Process only this verified region with the ordinal method, leaving the
     # prior extraction algorithm unchanged on other regions of the page.
@@ -885,6 +892,474 @@ def _extract_layout_tables(rows, width):
     tables.extend(remaining)
     used.update(cursor + j for j in remaining_used)
     return tables, used
+
+
+# ---- separately captioned side-by-side tables ----------------------------
+
+def _table_caption_block(block):
+    text = str(block["text"]).strip()
+    return bool(re.match(r"^Table\s*\d+(?:[.\-]\d+)*\s*[:.\-–—]?", text, re.I))
+
+
+def _caption_spacing(text):
+    """Normalize whitespace around a caption separator and resistance unit."""
+    text = re.sub(r"\s*:\s*", ": ", text.strip())
+    text = re.sub(r"(?<=\d)\s*Ω", " Ω", text)
+    return re.sub(r"Ω(?=[A-Za-z])", "Ω ", text)
+
+
+def _unit_token(text):
+    parsed = _measurement("1 " + str(text).strip())
+    return parsed[1] if parsed is not None else None
+
+
+def _parallel_headers(header_rows, anchors):
+    """Reconstruct spanning labels over observed unit subcolumns.
+
+    A parent label centered between two unit cells may describe both cells.
+    Do not copy a missing unit from a neighboring table.
+    """
+    units = {}
+    labels = []
+    gap = median(b - a for a, b in zip(anchors, anchors[1:]))
+    for row in header_rows:
+        for block in row:
+            text = str(block["text"]).strip()
+            x = get_x_center(block)
+            unit = _unit_token(text)
+            index = min(range(len(anchors)), key=lambda i: abs(anchors[i] - x))
+            if unit and abs(anchors[index] - x) <= gap * 0.45:
+                units[index] = unit
+            elif text:
+                labels.append((x, text))
+    if not labels:
+        return [units.get(i, f"Column {i + 1}") for i in range(len(anchors))]
+
+    headers = []
+    for i, x in enumerate(anchors):
+        center, label = min(labels, key=lambda item: abs(item[0] - x))
+        limit = gap * (0.75 if i in units else 0.46)
+        if abs(center - x) > limit:
+            label = ""
+        unit = units.get(i)
+        if label and unit:
+            if not re.search(r"(?:\(|\s)" + re.escape(unit) + r"\)?$", label):
+                label = f"{label} ({unit})"
+        elif unit:
+            label = unit
+        headers.append(label or f"Column {i + 1}")
+    return headers
+
+
+def _read_parallel_tables(rows, start, width):
+    captions = rows[start]
+    if len(captions) < 2 or not all(_table_caption_block(b) for b in captions):
+        return None
+    captions = sorted(captions, key=get_x_center)
+    centers = [get_x_center(b) for b in captions]
+    if any(b - a < width * 0.10 for a, b in zip(centers, centers[1:])):
+        return None
+    if any(_bounds(a)[2] > _bounds(b)[0] for a, b in zip(captions, captions[1:])):
+        return None
+    boundaries = [(a + b) / 2 for a, b in zip(centers, centers[1:])]
+
+    def partition(row):
+        panels = [[] for _ in captions]
+        for block in row:
+            i = sum(get_x_center(block) > boundary for boundary in boundaries)
+            panels[i].append(block)
+        return panels
+
+    def complete_panel(panel):
+        # This high-precision path applies only to well-read numerical panels.
+        return len(panel) >= 2 and all(_measurement(b["text"]) is not None for b in panel)
+
+    data_start = None
+    headers = []
+    for j in range(start + 1, min(len(rows), start + 6)):
+        panels = partition(rows[j])
+        if all(complete_panel(panel) for panel in panels):
+            data_start = j
+            break
+        if any(_table_caption_block(b) for b in rows[j]) or all(_data_row(p) for p in panels if p):
+            return None
+        headers.append(panels)
+    if data_start is None or not headers:
+        return None
+
+    first = partition(rows[data_start])
+    counts = [len(panel) for panel in first]
+    groups = [[] for _ in captions]
+    end = data_start
+    while end < len(rows):
+        panels = partition(rows[end])
+        valid = [
+            len(panel) == count and complete_panel(panel) and _profile_matches(panel, reference)
+            for panel, count, reference in zip(panels, counts, first)
+        ]
+        if not all(valid):
+            # If even one panel appears to continue, the page has uneven or
+            # incomplete panels. Preserve the old fallback in that case.
+            if any(complete_panel(panel) and _compatible(panel, ref, width) for panel, ref in zip(panels, first)):
+                return None
+            break
+        for group, panel in zip(groups, panels):
+            group.append(panel)
+        end += 1
+    if end - data_start < 3:
+        return None
+
+    tables = []
+    for index, group in enumerate(groups):
+        anchors = [median(get_x_center(row[col]) for row in group) for col in range(counts[index])]
+        columns = _parallel_headers([row[index] for row in headers], anchors)
+        converted = [[] for _ in group]
+        for col in range(counts[index]):
+            original = [str(row[col]["text"]).strip() for row in group]
+            values = [_measurement(text) for text in original]
+            columns[col], numbers = _unit_aware_column(columns[col], values, original)
+            for i, number in enumerate(numbers):
+                converted[i].append(number)
+        tables.append({
+            "title": _caption_spacing(str(captions[index]["text"])),
+            "columns": columns,
+            "rows": converted,
+        })
+    return tables, set(range(start, end)), end
+
+
+# ---- nominal/measured/error summary tables -------------------------------
+
+def _summary_nominal(text):
+    # A nominal label may be a scalar with a unit and an object description.
+    # Preserve the description; normalize only the spacing around the unit.
+    text = str(text).strip()
+    match = re.match(r"^([+\-]?\d+(?:\.\d+)?)\s*(Ω|kΩ|MΩ|mm|cm|mV|mA|V|A|kg|g|m|s)\s*([A-Za-z].*)$", text)
+    if match:
+        return f"{match.group(1)} {match.group(2)} {match.group(3).strip()}"
+    return None
+
+
+def _summary_row(row):
+    # Accept only a clear label, a measurable scalar (or an explicit
+    # equality with that scalar on the right), and an error reading.
+    if len(row) not in (3, 4):
+        return None
+    nominal = _summary_nominal(row[0]["text"])
+    if nominal is None:
+        return None
+    expression = str(row[1]["text"]).strip()
+    rhs = expression.rsplit("=", 1)[-1].strip()
+    measured = _measurement(rhs)
+    if measured is None:
+        return None
+    value, unit = measured
+    if len(row) == 4:
+        separate_unit = _unit_token(row[2]["text"])
+        if separate_unit is None or (unit and unit != separate_unit):
+            return None
+        unit = separate_unit
+    error_text = str(row[-1]["text"]).strip()
+    error = _measurement(error_text)
+    if error is not None and error[1] in (None, "%"):
+        error_value = error[0]
+    elif "%" in error_text and _NUMERIC_START.match(error_text):
+        # Keep malformed OCR, rather than deleting a possible digit.
+        error_value = error_text
+    else:
+        return None
+    return nominal, value, unit, error_value
+
+
+def _read_summary_table(rows, start):
+    initial = _row_text(rows[start]).casefold()
+    if "nominal" not in initial or not ("error" in initial or "%" in initial):
+        return None
+
+    header = []
+    data_start = None
+    for j in range(start, min(len(rows), start + 6)):
+        if _summary_row(rows[j]) is not None:
+            data_start = j
+            break
+        if j != start and any(_table_caption_block(b) for b in rows[j]):
+            return None
+        header.append(_row_text(rows[j]))
+    if data_start is None or "measured" not in " ".join(header).casefold():
+        return None
+
+    parsed = []
+    end = data_start
+    while end < len(rows):
+        candidate = _summary_row(rows[end])
+        if candidate is None:
+            break
+        parsed.append(candidate)
+        end += 1
+    if len(parsed) < 2:
+        return None
+    # Confirm repeated positions for the three conceptual cells.
+    first = rows[data_start]
+    for row in rows[data_start + 1:end]:
+        if abs(get_x_center(first[0]) - get_x_center(row[0])) > max(3, (_bounds(first[0])[2] - _bounds(first[0])[0]) * 0.5):
+            return None
+    units = {unit for _, _, unit, _ in parsed if unit}
+    if len(units) > 1:
+        return None
+    unit = next(iter(units), None)
+    if unit and any(item[2] is None for item in parsed):
+        return None
+
+    # Canonical semantic labels: each is supported by the observed header
+    # words. The measured unit is supported by repeated OCR unit tokens.
+    measured_header = f"Measured value ({unit})" if unit else "Measured value"
+    table = {
+        "title": None,
+        "columns": ["Nominal value", measured_header, "% Error"],
+        "rows": [[nominal, value, error] for nominal, value, _, error in parsed],
+    }
+    return [table], set(range(start, end)), end
+
+
+# ---- wrapped observation equations and hierarchical headers --------------
+
+# Recognize a visibly incomplete arithmetic cell. Never evaluate it:
+# its continuation must be an actual OCR block in the same column.
+_EQUATION_PREFIX = re.compile(
+    r"^[+\-]?(?:\d+(?:\.\d*)?|\.\d+)"
+    r"(?:\s*[×÷*/+−\-]\s*[+\-]?(?:\d+(?:\.\d*)?|\.\d+))+\s*=$"
+)
+
+
+def _scalar_reading(text):
+    value = str(text).strip()
+    if value.startswith("="):
+        value = value[1:].strip()
+    return _measurement(value)
+
+
+def _observed_equation(prefix, result):
+    # Whitespace normalization only: do not compute, round, or replace digits.
+    prefix = str(prefix).strip()[:-1].strip()
+    prefix = re.sub(r"\s*([×÷*/+−])\s*", r" \1 ", prefix)
+    match = _MEASURE.fullmatch(str(result).strip())
+    if not match:
+        return None
+    number, unit = match.groups()
+    return f"{prefix} = {number}" + (f" {unit}" if unit else "")
+
+
+def _wrapped_group(rows, start, reference):
+    if start + 1 >= len(rows):
+        return None
+    row, continuation = rows[start], rows[start + 1]
+    if len(row) != len(reference) or not _profile_matches(row, reference):
+        return None
+    anchors = [get_x_center(b) for b in reference]
+    spacing = median(b-a for a,b in zip(anchors, anchors[1:]))
+    unfinished = [
+        i for i, b in enumerate(row)
+        if _EQUATION_PREFIX.fullmatch(str(b["text"]).strip())
+    ]
+    if not unfinished or len(continuation) != len(unfinished):
+        return None
+    if not _fragment_is_near(row, continuation):
+        return None
+    completions = {}
+    for b in continuation:
+        i = min(unfinished, key=lambda j: abs(get_x_center(row[j]) - get_x_center(b)))
+        if i in completions or abs(get_x_center(row[i]) - get_x_center(b)) > spacing * 0.35:
+            return None
+        if _measurement(b["text"]) is None:
+            return None
+        completions[i] = _observed_equation(row[i]["text"], b["text"])
+    if any(value is None for value in completions.values()):
+        return None
+    values = []
+    for i, b in enumerate(row):
+        text = str(b["text"]).strip()
+        if i in unfinished:
+            values.append((completions[i], None, "expression"))
+        else:
+            parsed = _scalar_reading(text)
+            if parsed is None:
+                return None
+            values.append((parsed[0], parsed[1], text))
+    return values, tuple(unfinished)
+
+
+def _fraction_header(blocks, spacing):
+    """Recognize a visible numerator over denominator beside an equality."""
+    equals = [b for b in blocks if re.fullmatch(r"=\s*[A-Za-z][A-Za-z0-9]*", str(b["text"]).strip())]
+    tokens = [b for b in blocks if re.fullmatch(r"[A-Za-z][A-Za-z0-9]*", str(b["text"]).strip())]
+    if len(blocks) != 3 or len(equals) != 1 or len(tokens) != 2:
+        return None
+    top, bottom = sorted(tokens, key=_y)
+    eq = equals[0]
+    if (
+        abs(get_x_center(top) - get_x_center(bottom)) > spacing * 0.25
+        or get_x_center(eq) <= max(get_x_center(top), get_x_center(bottom))
+        or not _y(top) < _y(eq) < _y(bottom)
+    ):
+        return None
+    return f"{top['text'].strip()}/{bottom['text'].strip()} = {eq['text'].strip()[1:].strip()}"
+
+
+def _header_spacing(text):
+    return re.sub(r"(?<=[A-Za-z0-9])\(", " (", str(text).strip())
+
+
+def _hierarchical_headers(header_rows, anchors):
+    """Join parent headers to aligned subheadings using horizontal position."""
+    if not header_rows:
+        return [f"Column {i+1}" for i in range(len(anchors))]
+    spacing = median(b-a for a,b in zip(anchors, anchors[1:]))
+    bottom = header_rows[-1]
+    upper = header_rows[:-1]
+    leaves = {}
+    for b in bottom:
+        x = get_x_center(b)
+        index = min(range(len(anchors)), key=lambda i: abs(anchors[i]-x))
+        if abs(anchors[index]-x) <= spacing * 0.40:
+            leaves[index] = str(b["text"]).strip()
+
+    headers = []
+    for i, x in enumerate(anchors):
+        leaf = leaves.get(i)
+        if leaf:
+            parent = None
+            parent_row = None
+            for j, row in enumerate(upper):
+                candidates = [
+                    block for block in row
+                    if re.search(r"[A-Za-z]{3,}", str(block["text"]))
+                    and abs(get_x_center(block)-x) <= spacing * 0.80
+                ]
+                if candidates:
+                    parent = min(candidates, key=lambda b: abs(get_x_center(b)-x))
+                    parent_row = j
+                    break
+            parts = []
+            if parent is not None:
+                parts.append(str(parent["text"]).strip())
+                px = get_x_center(parent)
+                for row in upper[parent_row+1:]:
+                    nearby = [
+                        b for b in row
+                        if abs(get_x_center(b)-px) <= spacing * 0.28
+                    ]
+                    if nearby:
+                        parts.append(str(min(nearby, key=lambda b: abs(get_x_center(b)-px))["text"]).strip())
+            parts.append(leaf)
+            headers.append(_header_spacing(" ".join(parts)))
+        else:
+            blocks = []
+            for row in upper:
+                for b in row:
+                    bx = get_x_center(b)
+                    index = min(range(len(anchors)), key=lambda k: abs(anchors[k]-bx))
+                    if index == i and abs(x-bx) <= spacing * 0.48:
+                        blocks.append(b)
+            formula = _fraction_header(blocks, spacing)
+            headers.append(formula or _header_spacing(" ".join(str(b["text"]) for b in blocks)) or f"Column {i+1}")
+    return headers
+
+
+def _read_wrapped_equation_table(rows, start):
+    reference = rows[start]
+    if len(reference) < 3 or not any(_EQUATION_PREFIX.fullmatch(str(b["text"]).strip()) for b in reference):
+        return None
+    readings = []
+    pattern = None
+    end = start
+    while end < len(rows):
+        result = _wrapped_group(rows, end, reference)
+        if result is None:
+            if _data_row(rows[end]) and _compatible(rows[end], reference, max(get_x_center(reference[-1]), 1)):
+                return None
+            break
+        values, positions = result
+        if pattern is not None and positions != pattern:
+            return None
+        pattern = positions
+        readings.append(values)
+        end += 2
+    if len(readings) < 3:
+        return None
+
+    anchors = [median(get_x_center(rows[j][i]) for j in range(start, end, 2)) for i in range(len(reference))]
+    spacing = median(b-a for a,b in zip(anchors, anchors[1:]))
+    header_rows = []
+    cursor = start - 1
+    while cursor >= 0 and len(header_rows) < 4:
+        row = rows[cursor]
+        text = _row_text(row)
+        if _boundary(row) or _data_row(row):
+            break
+        if len(text.split()) > len(anchors)*6:
+            break
+        if len(row) == 1 and not re.fullmatch(r"[A-Za-z0-9=/%]+", text.strip()):
+            break
+        if not all(min(abs(get_x_center(b)-x) for x in anchors) <= spacing*0.80 for b in row):
+            break
+        header_rows.insert(0, row)
+        cursor -= 1
+    if not header_rows:
+        return None
+
+    columns = _hierarchical_headers(header_rows, anchors)
+    converted = [[] for _ in readings]
+    for col in range(len(reference)):
+        vals = [row[col] for row in readings]
+        if col in pattern:
+            numbers = [v[0] for v in vals]
+        else:
+            # Consistent units associated with explicit scalar readings can
+            # be represented numerically. Raw strings stay in OCR audit data.
+            units = {v[1] for v in vals}
+            numbers = [v[0] for v in vals] if len(units) == 1 else [v[2] for v in vals]
+        for i, value in enumerate(numbers):
+            converted[i].append(value)
+    title = _caption(rows[cursor]) if cursor >= 0 else None
+    first = cursor if title else cursor + 1
+    return [{"title":title, "columns":columns,"rows":converted}], set(range(first,end)), end
+
+
+def _extract_layout_tables(rows, width):
+    """Dispatch only well-supported regions to specialized layout readers."""
+    regions = []
+    cursor = 0
+    while cursor < len(rows):
+        result = (_read_parallel_tables(rows, cursor, width)
+                  or _read_summary_table(rows, cursor)
+                  or _read_wrapped_equation_table(rows, cursor))
+        if result is None:
+            cursor += 1
+            continue
+        tables, used, end = result
+        first = min(used)
+        if regions and first < regions[-1][1]:
+            cursor += 1
+            continue
+        regions.append((first, end, tables, used))
+        cursor = end
+    if not regions:
+        return _extract_layout_tables_v4(rows, width)
+
+    output = []
+    used = set()
+    cursor = 0
+    for start, end, tables, local_used in regions:
+        before, before_used = _extract_layout_tables_v4(rows[cursor:start], width)
+        output.extend(before)
+        used.update(cursor + j for j in before_used)
+        output.extend(tables)
+        used.update(local_used)
+        cursor = end
+    remaining, remaining_used = _extract_layout_tables_v4(rows[cursor:], width)
+    output.extend(remaining)
+    used.update(cursor + j for j in remaining_used)
+    return output, used
 
 
 def extract_spatial_tables(ocr_data):
