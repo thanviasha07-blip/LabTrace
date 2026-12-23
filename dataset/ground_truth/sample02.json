@@ -1,0 +1,35 @@
+{
+  "experiment_name": null,
+  "date": null,
+  "aim": null,
+  "equipment": [],
+  "method": [],
+  "tables": [
+    {
+      "title": "Table for Sagitta (h)",
+      "columns": [
+        "Serial number",
+        "Initial circular scale reading (a)",
+        "Final circular scale reading (b)",
+        "Number of complete rotations",
+        "Circular scale divisions in incomplete rotation",
+        "Total reading h (mm)"
+      ],
+      "rows": [
+        [1, 65, 0, 0, 65, 0.65],
+        [2, 64, 0, 0, 64, 0.64],
+        [3, 63, 0, 0, 63, 0.63]
+      ]
+    }
+  ],
+  "calculations": [
+    "Mean h = (h1 + h2 + h3)/3",
+    "R = l^2/(6*h) + h/2"
+  ],
+  "result": "The radius of curvature of the given convex surface is 18.5 cm.",
+  "precautions": [
+    "The screw should move freely without friction.",
+    "The screw should be moved in the same direction to avoid backlash error of the screw."
+  ],
+  "errors": []
+}

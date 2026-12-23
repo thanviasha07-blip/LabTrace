@@ -1,0 +1,55 @@
+{
+    "experiment_name": "Simple Pendulum experiment",
+    "date": null,
+    "aim": null,
+    "equipment": [],
+    "method": [],
+    "tables": [
+        {
+            "title": "Data Table",
+            "columns": [
+                "Length of the pendulum",
+                "Time for 10 oscillations t1",
+                "Time for 10 oscillations t2",
+                "Time for one oscillation T",
+                "g = 4π²L/T²"
+            ],
+            "rows": [
+                [
+                    35,
+                    10.81,
+                    12.17,
+                    2.298,
+                    261.65
+                ],
+                [
+                    45,
+                    12.97,
+                    13.19,
+                    2.616,
+                    259.59
+                ],
+                [
+                    55,
+                    14.56,
+                    15.45,
+                    3.001,
+                    241.09
+                ],
+                [
+                    65,
+                    15.85,
+                    16.2,
+                    3.205,
+                    249.81
+                ]
+            ]
+        }
+    ],
+    "calculations": [
+        "g = 4π²(AB/BC)"
+    ],
+    "result": null,
+    "precautions": [],
+    "errors": []
+}

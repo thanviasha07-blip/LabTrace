@@ -1,0 +1,74 @@
+{
+    "experiment_name": null,
+    "date": null,
+    "aim": null,
+    "equipment": [],
+    "method": [],
+    "tables": [
+        {
+            "title": "Table 1.6",
+            "columns": [
+                "Length of pendulum l/cm",
+                "Time for 20 complete oscillations t1/s",
+                "Time for 20 complete oscillations t2/s",
+                "Time for 20 complete oscillations t average/s",
+                "T/s",
+                "T²/s²"
+            ],
+            "rows": [
+                [
+                    20,
+                    20,
+                    20,
+                    20,
+                    1,
+                    1
+                ],
+                [
+                    30,
+                    23,
+                    23.4,
+                    23.2,
+                    1.16,
+                    1.35
+                ],
+                [
+                    40,
+                    26.2,
+                    26.2,
+                    26.2,
+                    1.31,
+                    1.72
+                ],
+                [
+                    50,
+                    29,
+                    29,
+                    29,
+                    1.45,
+                    2.1
+                ],
+                [
+                    60,
+                    32,
+                    32,
+                    32,
+                    1.6,
+                    2.56
+                ],
+                [
+                    70,
+                    34,
+                    34,
+                    34,
+                    1.7,
+                    2.89
+                ]
+            ]
+        }
+    ],
+    "calculations": [],
+    "result": null,
+    "precautions": [],
+    "errors": []
+}

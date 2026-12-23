@@ -1,0 +1,25 @@
+{
+    "experiment_name": "OHM’S LAW",
+    "date": null,
+    "aim": "To determine resistivity of two / three wires by plotting a graph for potential difference versus current.",
+    "equipment": [
+        "Two wires of unknown resistance",
+        "Battery",
+        "Voltmeter",
+        "Milliammeter",
+        "Rheostat",
+        "Plug key",
+        "Connecting wires",
+        "Piece of sandpaper"
+    ],
+    "method": [
+        "Clean the ends of the connecting wire with the help of sandpaper to remove any insulating coating on them.",
+        "Connect the resistance, rheostat, battery, key, voltmeter, and ammeter as shown in the figure.",
+        "Make sure that the pointers in the voltmeter and milliammeter coincide with the zero mark on the measuring scale. If not, adjust the pointer to coincide with the zero mark by adjusting the screw provided at the base using a screwdriver."
+    ],
+    "tables": [],
+    "calculations": [],
+    "result": null,
+    "precautions": [],
+    "errors": []
+}

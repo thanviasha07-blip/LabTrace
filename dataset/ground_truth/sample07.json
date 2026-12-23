@@ -1,0 +1,68 @@
+{
+    "experiment_name": null,
+    "date": null,
+    "aim": null,
+    "equipment": [],
+    "method": [],
+    "tables": [
+        {
+            "title": "Observation Table",
+            "columns": [
+                "Serial No.",
+                "u (cm)",
+                "v (cm)",
+                "p = uv",
+                "q = u+v",
+                "f = p/q"
+            ],
+            "rows": [
+                [
+                    1,
+                    60,
+                    13.5,
+                    810,
+                    73.5,
+                    10.89
+                ],
+                [
+                    2,
+                    50,
+                    14,
+                    700,
+                    64,
+                    10.93
+                ],
+                [
+                    3,
+                    40,
+                    14.5,
+                    580,
+                    54.5,
+                    10.64
+                ],
+                [
+                    4,
+                    30,
+                    16,
+                    480,
+                    46,
+                    10.43
+                ],
+                [
+                    5,
+                    20,
+                    20.5,
+                    410,
+                    40.5,
+                    10.12
+                ]
+            ]
+        }
+    ],
+    "calculations": [
+        "Mean focal length = (10.89 + 10.93 + 10.64 + 10.43 + 10.12)/5 = 10.602"
+    ],
+    "result": "F = 10.6 cm",
+    "precautions": [],
+    "errors": []
+}

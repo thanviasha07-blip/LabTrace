@@ -1,0 +1,121 @@
+{
+    "experiment_name": null,
+    "date": null,
+    "aim": null,
+    "equipment": [],
+    "method": [
+        "Grip the given sphere between the two jaws and note the main scale reading and vernier coincidence.",
+        "Calculate the total reading.",
+        "Calculate the volume of the sphere.",
+        "Calculate the mass of the given sphere.",
+        "Grip the cylinder between the two jaws and note the main scale and vernier readings.",
+        "Determine the length of the cylinder from the total reading.",
+        "Repeat the experiment six times at different positions and calculate the average length.",
+        "Similarly find the length of the glass plate."
+    ],
+    "tables": [
+        {
+            "title": "Table 2: To find d of the cylinder (LC = 0.01 cm)",
+            "columns": [
+                "S.No",
+                "MSR a (cm)",
+                "Vernier coincidence (n)",
+                "Fractional reading b = n x LC (cm)",
+                "Total reading a+b (cm)"
+            ],
+            "rows": [
+                [
+                    1,
+                    2.5,
+                    6,
+                    0.06,
+                    2.56
+                ],
+                [
+                    2,
+                    2.5,
+                    8,
+                    0.08,
+                    2.58
+                ],
+                [
+                    3,
+                    2.5,
+                    7,
+                    0.07,
+                    2.57
+                ],
+                [
+                    4,
+                    2.5,
+                    8,
+                    0.08,
+                    2.58
+                ],
+                [
+                    5,
+                    2.5,
+                    6,
+                    0.06,
+                    2.56
+                ],
+                [
+                    6,
+                    2.5,
+                    7,
+                    0.07,
+                    2.57
+                ]
+            ]
+        },
+        {
+            "title": "Table 3: To find the length of the glass plate (l)",
+            "columns": [
+                "S.No",
+                "MSR a (cm)",
+                "Vernier coincidence (n)",
+                "Fractional reading b = n x LC (cm)",
+                "Total reading a+b (cm)"
+            ],
+            "rows": [
+                [
+                    1,
+                    5.2,
+                    7,
+                    0.07,
+                    5.27
+                ],
+                [
+                    2,
+                    5.2,
+                    8,
+                    0.08,
+                    5.28
+                ],
+                [
+                    3,
+                    5.2,
+                    9,
+                    0.09,
+                    5.29
+                ],
+                [
+                    4,
+                    5.2,
+                    8,
+                    0.08,
+                    5.28
+                ]
+            ]
+        }
+    ],
+    "calculations": [
+        "Average length of the cylinder = (2.56 + 2.58 + 2.57 + 2.58 + 2.56 + 2.57)/6",
+        "Total reading = MSR + (VC x LC)",
+        "V = 4/3 pi r^3",
+        "m = V rho"
+    ],
+    "result": null,
+    "precautions": [],
+    "errors": []
+}

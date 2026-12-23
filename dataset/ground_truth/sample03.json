@@ -1,0 +1,79 @@
+{
+    "experiment_name": "Lab #8",
+    "date": null,
+    "aim": null,
+    "equipment": [],
+    "method": [],
+    "tables": [
+        {
+            "title": null,
+            "columns": [
+                "Mass",
+                "Position (m)",
+                "Velocity",
+                "Force (N)"
+            ],
+            "rows": [
+                [50, 0.667, 1.285, 14.42],
+                [60, 0.784, 1.519, 14.64],
+                [70, 0.6542, 1.562, 14.68],
+                [80, 0.5333, 1.668, 14.64],
+                [90, 0.8772, 1.745, 14.50]
+            ]
+        },
+        {
+            "title": "KE vs Force",
+            "columns": [
+                "KE",
+                "Force"
+            ],
+            "rows": [
+                [0.208, 0.491],
+                [0.291, null],
+                [0.307, null],
+                [0.351, 0.785],
+                [0.406, 0.883]
+            ]
+        },
+        {
+            "title": null,
+            "columns": [
+                "Distance (m)",
+                "Velocity",
+                "Distance"
+            ],
+            "rows": [
+                [0.667, 0.919, 0.2357],
+                [0.784, 0.903, 0.3249],
+                [0.624, 1.065, 0.4283],
+                [0.533, 1.201, 0.5340],
+                [0.877, null, 0.5829]
+            ]
+        },
+        {
+            "title": "KE vs Distance",
+            "columns": [
+                "Distance (cm)",
+                "KE"
+            ],
+            "rows": [
+                [20, null],
+                [30, 0.08],
+                [40, 0.143],
+                [50, 0.181],
+                [60, 0.205]
+            ]
+        }
+    ],
+    "calculations": [
+        "KE = 0.5*m*v^2",
+        "Start distance = 100 cm",
+        "End distance = 10 cm",
+        "Mass of cart = 252 g = 0.252 kg",
+        "0.252 kg * 9.81 m/s^2 = 2.47 N",
+        "Mass = 50 g"
+    ],
+    "result": null,
+    "precautions": [],
+    "errors": []
+}
