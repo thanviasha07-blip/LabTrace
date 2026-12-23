@@ -32,7 +32,7 @@ def validate_input(image_path):
     return image
 
 
-def process_image(image_path, preprocess=True, table_mode="spatial", engine="easyocr"):
+def process_image(image_path, preprocess=True, table_mode="spatial", engine="easyocr", include_ocr=False):
     image = validate_input(image_path)
 
     if preprocess:
@@ -56,6 +56,13 @@ def process_image(image_path, preprocess=True, table_mode="spatial", engine="eas
 
         if table is not None:
             record["tables"] = [table]
+
+    if include_ocr:
+        record["ocr"] = {
+            "engine": ocr_result.engine_name,
+            "avg_confidence": ocr_result.avg_confidence,
+            "full_text": ocr_result.full_text
+        }
 
     return record
 

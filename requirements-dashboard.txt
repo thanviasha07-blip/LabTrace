@@ -1,0 +1,2 @@
+-r requirements-paddle.txt
+streamlit==1.65.0
