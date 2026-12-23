@@ -9,7 +9,7 @@ from src.extract import extract_from_ocr
 from src.evaluate import evaluate_files
 
 
-SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".tif"}
+SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".webp", ".tiff", ".tif"}
 
 
 def validate_input(image_path):
@@ -32,14 +32,15 @@ def validate_input(image_path):
     return image
 
 
-def process_image(image_path, preprocess=True, table_mode="spatial"):
+def process_image(image_path, preprocess=True, table_mode="spatial", engine="easyocr"):
     image = validate_input(image_path)
 
     if preprocess:
-        ocr_result = run_ocr_on_image_path(str(image_path))
+        ocr_result = run_ocr_on_image_path(str(image_path), engine=engine)
     else:
         ocr_result = run_ocr(
             image,
+            engine=engine,
             source_path=str(image_path),
             coordinate_space="original"
         )
@@ -78,6 +79,11 @@ def main():
 
     parser.add_argument("image")
     parser.add_argument("--raw", action="store_true")
+    parser.add_argument(
+        "--engine",
+        choices=["easyocr", "trocr", "paddleocr"],
+        default="easyocr"
+    )
     parser.add_argument("--output")
     parser.add_argument(
         "--table-mode",
@@ -101,7 +107,8 @@ def main():
         record = process_image(
             args.image,
             preprocess=not args.raw,
-            table_mode=args.table_mode
+            table_mode=args.table_mode,
+            engine=args.engine
         )
 
         save_record(record, output_path)

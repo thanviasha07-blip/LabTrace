@@ -36,7 +36,7 @@ import numpy as np
 
 from src.preprocess import PreprocessConfig, preprocess_with_steps
 
-SUPPORTED_ENGINES = frozenset({"easyocr", "trocr"})
+SUPPORTED_ENGINES = frozenset({"easyocr", "trocr", "paddleocr"})
 SUPPORTED_COORDINATE_SPACES = frozenset({"processed", "original"})
 SUPPORTED_COLOR_MODES = frozenset({"rgb", "bgr", "gray"})
 
@@ -604,6 +604,70 @@ class EasyOCREngine(BaseOCREngine):
         return detections
 
 
+
+class PaddleOCREngine(BaseOCREngine):
+    """Local PaddleOCR backend using PP-OCRv5."""
+
+    def __init__(self, config: Optional[OCRConfig] = None) -> None:
+        self._config = config or OCRConfig(engine="paddleocr")
+        self._reader = None
+
+    @property
+    def name(self) -> str:
+        return "paddleocr"
+
+    def _load_reader(self):
+        if self._reader is not None:
+            return self._reader
+
+        from paddleocr import PaddleOCR
+
+        options = {
+            "text_detection_model_name": "PP-OCRv5_server_det",
+            "text_recognition_model_name": "PP-OCRv5_server_rec",
+            "use_doc_orientation_classify": False,
+            "use_doc_unwarping": False,
+            "use_textline_orientation": False,
+            "device": "cpu",
+        }
+
+        options.update(self._config.engine_options)
+        self._reader = PaddleOCR(**options)
+
+        return self._reader
+
+    def recognize(self, image: np.ndarray) -> List[RawDetection]:
+        prepared = prepare_image_for_engine(
+            image, color_mode="bgr"
+        )
+
+        reader = self._load_reader()
+        detections = []
+
+        for result in reader.predict(prepared):
+            data = result.json["res"]
+
+            texts = data["rec_texts"]
+            scores = data["rec_scores"]
+            polygons = data["rec_polys"]
+
+            if not (len(texts) == len(scores) == len(polygons)):
+                raise ValueError("Inconsistent PaddleOCR output lengths")
+
+            for text, score, polygon in zip(
+                texts, scores, polygons
+            ):
+                detections.append(
+                    RawDetection(
+                        text=str(text),
+                        confidence=float(score),
+                        bbox=polygon,
+                    )
+                )
+
+        return detections
+
+
 class TrOCREngine(BaseOCREngine):
     """Optional handwriting-specialist backend using TrOCR (lazy-imported).
 
@@ -758,6 +822,8 @@ def create_ocr_engine(
         return EasyOCREngine(config=config)
     if key == "trocr":
         return TrOCREngine(config=config)
+    if key == "paddleocr":
+        return PaddleOCREngine(config=config)
 
     supported = ", ".join(sorted(SUPPORTED_ENGINES))
     raise ValueError(f"Unsupported OCR engine '{engine_name}'. Supported: {supported}")

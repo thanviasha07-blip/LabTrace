@@ -1,3 +1,4 @@
+import argparse
 import json
 from pathlib import Path
 
@@ -9,10 +10,10 @@ RAW_DIR = Path("dataset/raw")
 GT_DIR = Path("dataset/ground_truth")
 OUTPUT_DIR = Path("outputs/benchmark")
 
-SUPPORTED = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
+SUPPORTED = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".webp", ".tiff"}
 
 
-def run_benchmark():
+def run_benchmark(engine='easyocr'):
 
     results = []
     failures = []
@@ -52,7 +53,8 @@ def run_benchmark():
 
                 predicted = process_image(
                     image,
-                    preprocess=(mode == "processed")
+                    preprocess=(mode == "processed"),
+                    engine=engine
                 )
 
                 save_record(
@@ -103,6 +105,7 @@ def run_benchmark():
         }
 
     report = {
+        "engine": engine,
         "samples_found": len(images),
         "samples_evaluated": len(results),
         "samples_failed": len(failures),
@@ -125,7 +128,14 @@ def run_benchmark():
 
 
 if __name__ == "__main__":
-    report = run_benchmark()
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--engine",
+        choices=["easyocr", "trocr", "paddleocr"],
+        default="easyocr"
+    )
+    args = parser.parse_args()
+    report = run_benchmark(engine=args.engine)
     raise SystemExit(
         1 if report["samples_failed"]
         or not report["samples_evaluated"] else 0
