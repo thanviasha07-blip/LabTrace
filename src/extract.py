@@ -514,7 +514,7 @@ def _header_like(row, anchors, mode, tolerance):
     return cells
 
 
-def _extract_layout_tables(rows, width):
+def _extract_layout_tables_v2(rows, width):
     entries = []
     used = set()
     for run in _table_runs(rows, width):
@@ -613,6 +613,278 @@ def _extract_layout_tables(rows, width):
         }))
 
     return [table for _, table in sorted(entries, key=lambda item: item[0])], used
+
+
+# ---- regular numeric tables with explicit column-label evidence -----------
+
+# Only recognize a complete scalar with an optional known measurement unit.
+# Units are retained in the header/audit text; no rescaling or guessing.
+_MEASURE = re.compile(
+    r"^([+\-−]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+\-]?\d+)?)"
+    r"\s*(mm|cm|km|nm|µm|μm|m|ms|µs|μs|s|min|h|"
+    r"Hz|kHz|MHz|mV|V|µA|μA|mA|A|kΩ|MΩ|Ω|"
+    r"mg|kg|g|N|J|W|kPa|Pa|K|°C|°F|°|%)?$"
+)
+
+def _measurement(text):
+    match = _MEASURE.fullmatch(str(text).strip())
+    if match is None:
+        return None
+    value = convert_value(match.group(1).replace("−", "-"))
+    if not isinstance(value, (int, float)):
+        return None
+    return value, match.group(2)
+
+
+def _merge_header_fragments(row):
+    """Combine vertically stacked textual pieces of the same header cell."""
+    merged = []
+    for block in sorted(row, key=get_x_center):
+        if merged and _measurement(block["text"]) is None and _measurement(merged[-1]["text"]) is None:
+            prev = merged[-1]
+            x1, y1, x2, y2 = _bounds(prev)
+            a1, b1, a2, b2 = _bounds(block)
+            overlap = max(0, min(x2, a2) - max(x1, a1))
+            min_width = max(1, min(x2 - x1, a2 - a1))
+            min_height = max(1, min(y2 - y1, b2 - b1))
+            if overlap >= 0.65 * min_width and abs(_y(prev) - _y(block)) >= 0.45 * min_height:
+                parts = sorted([prev, block], key=_y)
+                left, top = min(x1, a1), min(y1, b1)
+                right, bottom = max(x2, a2), max(y2, b2)
+                merged[-1] = dict(
+                    prev,
+                    text=" ".join(str(p["text"]).strip() for p in parts),
+                    bbox=[[left, top], [right, top], [right, bottom], [left, bottom]],
+                )
+                continue
+        merged.append(block)
+    return merged
+
+
+def _regular_grid_header(row):
+    """Numeric labels like 10°, 20° can be headers, not data readings.
+
+    Require a textual axis label plus several *explicitly unit-labelled*
+    numeric column labels. The special path is deliberately narrow: ordinary
+    tables continue through the existing layout-first extraction.
+    """
+    if len(row) < 4:
+        return False
+    first = str(row[0]["text"]).strip()
+    if not re.search(r"[A-Za-z]{3,}", first) or _measurement(first):
+        return False
+    labels = [_measurement(b["text"]) for b in row[1:]]
+    return (
+        sum(m is not None and m[1] is not None for m in labels) >= max(3, len(labels) - 1)
+        and all(m is not None for m in labels)
+    )
+
+
+def _row_profile(row):
+    xs = [get_x_center(b) for b in row]
+    if len(xs) < 2 or xs[-1] <= xs[0]:
+        return None
+    span = xs[-1] - xs[0]
+    return xs, span, (xs[0] + xs[-1]) / 2, [(x - xs[0]) / span for x in xs]
+
+
+def _profile_matches(row, reference):
+    """Match column order after allowing for horizontal scale/translation."""
+    candidate = _row_profile(row)
+    target = _row_profile(reference)
+    if candidate is None or target is None or len(row) != len(reference):
+        return False
+    _, span, mid, p = candidate
+    _, ref_span, ref_mid, q = target
+    if not 0.70 <= span / ref_span <= 1.35:
+        return False
+    if abs(mid - ref_mid) > ref_span * 0.12:
+        return False
+    # Compare relative rather than absolute positions, to tolerate skew and
+    # perspective without treating a shifted cell as a new column.
+    gap = median(b - a for a, b in zip(q, q[1:]))
+    return gap > 0 and max(abs(a - b) for a, b in zip(p, q)) <= gap * 0.46
+
+
+def _regular_values(row, reference):
+    """Return numeric blocks, rejecting prose and internal nonnumeric cells."""
+    values = [b for b in row if _measurement(b["text"]) is not None]
+    extras = [b for b in row if _measurement(b["text"]) is None]
+    if extras:
+        positions = [get_x_center(b) for b in reference]
+        spacing = median(b-a for a,b in zip(positions, positions[1:]))
+        if spacing <= 0:
+            return None
+        for b in extras:
+            # Isolated, border-like glyphs may be ignored only beyond the
+            # outer grid, never in a measurement cell.
+            if str(b["text"]).strip() not in {"I", "l", "|", "│", "┃"}:
+                return None
+            x = get_x_center(b)
+            if (
+                positions[0] - spacing * 0.55
+                <= x
+                <= positions[-1] + spacing * 0.55
+            ):
+                return None
+    return sorted(values, key=get_x_center)
+
+
+def _fragment_is_near(a, b):
+    if not a or not b:
+        return False
+    heights = [
+        max(1, _bounds(block)[3] - _bounds(block)[1])
+        for block in a + b
+    ]
+    return abs(median(_y(block) for block in a) - median(_y(block) for block in b)) <= (
+        1.35 * median(heights)
+    )
+
+
+def _unit_aware_column(header, measurements, original):
+    """Keep units explicit and convert only consistent column readings."""
+    units = {m[1] for m in measurements if m[1]}
+    if len(units) > 1:
+        # Mixed scales/units would require a separate conversion policy.
+        return header, [convert_value(s) for s in original]
+    if not units:
+        return header, [m[0] for m in measurements]
+    unit = next(iter(units))
+    # A header containing a competing measurement unit is ambiguous.
+    # Do not remove units in that case.
+    unit_hints = re.findall(r"\(([^()]+)\)|\[([^\[\]]+)\]", header)
+    hints = {a or b for a, b in unit_hints}
+    if hints and unit not in hints:
+        return header, [convert_value(s) for s in original]
+    unit_in_header = (
+        unit in hints
+        or re.search(r"(?<![A-Za-z0-9])" + re.escape(unit) + r"$", header)
+    )
+    if not unit_in_header:
+        # Require repeated agreement, not a one-off suffix on an OCR block.
+        # Bare readings are ambiguous unless a unit was already established.
+        if sum(m[1] == unit for m in measurements) < 2 or any(m[1] is None for m in measurements):
+            return header, [convert_value(s) for s in original]
+        if _measurement(header) is not None:
+            # A numeric label with units describes the independent variable,
+            # not necessarily the unit of the cells beneath it.
+            return header, [convert_value(s) for s in original]
+        header = f"{header} ({unit})"
+    return header, [m[0] for m in measurements]
+
+
+def _read_regular_grid(rows, start):
+    """Identify a table with stable ordinal columns and an explicit header.
+
+    Returns a candidate only with at least four full rows and no unresolved
+    adjacent numeric readings. All predicted measurements originate in OCR.
+    """
+    header = _merge_header_fragments(rows[start])
+    if not _regular_grid_header(header):
+        return None
+    count = len(header)
+    reference = header
+    data = []
+    used = {start}
+    i = start + 1
+
+    while i < len(rows):
+        # A second explicit header marks a separate table.
+        if _regular_grid_header(rows[i]):
+            break
+        values = _regular_values(rows[i], reference)
+        complete = values is not None and len(values) == count and _profile_matches(values, reference)
+        if complete:
+            data.append(values)
+            used.add(i)
+            # Keep a fixed measurement-row reference after the first match.
+            # This avoids accumulating small position drift over many rows.
+            if len(data) == 1:
+                reference = values
+            i += 1
+            continue
+
+        # OCR sometimes divides a tilted row at its final or initial cell.
+        # Join two fragments only with strong y and ordinal-x evidence.
+        if values and 0 < len(values) < count and i + 1 < len(rows):
+            following = _regular_values(rows[i + 1], reference)
+            if following and min(len(values), len(following)) <= 2 and len(values) + len(following) == count:
+                joined = sorted(values + following, key=get_x_center)
+                if _fragment_is_near(values, following) and _profile_matches(joined, reference):
+                    data.append(joined)
+                    used.update((i, i + 1))
+                    if len(data) == 1:
+                        reference = joined
+                    i += 2
+                    continue
+
+        # Do not replace the legacy extractor if we stopped at what is
+        # probably another data row in the same table.
+        if values and len(values) >= 2:
+            span = get_x_center(values[-1]) - get_x_center(values[0])
+            ref_span = get_x_center(reference[-1]) - get_x_center(reference[0])
+            if span >= ref_span * 0.35:
+                return None
+        if _data_row(rows[i]):
+            return None
+        break
+
+    if len(data) < 4:
+        return None
+    columns = [str(b["text"]).strip() for b in header]
+    converted = [[] for _ in data]
+    for col in range(count):
+        original = [str(row[col]["text"]).strip() for row in data]
+        measurements = [_measurement(text) for text in original]
+        columns[col], values = _unit_aware_column(columns[col], measurements, original)
+        for r, value in enumerate(values):
+            converted[r].append(value)
+
+    title = _caption(rows[start - 1]) if start else None
+    if title:
+        used.add(start - 1)
+    return {
+        "title": title,
+        "columns": columns,
+        "rows": converted,
+    }, used, i
+
+
+def _extract_layout_tables(rows, width):
+    # A strong numeric-label header provides evidence for a fixed table width.
+    # Process only this verified region with the ordinal method, leaving the
+    # prior extraction algorithm unchanged on other regions of the page.
+    candidates = []
+    cursor = 0
+    while cursor < len(rows):
+        result = _read_regular_grid(rows, cursor)
+        if result is None:
+            cursor += 1
+            continue
+        table, used, end = result
+        first = min(used)
+        candidates.append((first, end, table, used))
+        cursor = end
+    if not candidates:
+        return _extract_layout_tables_v2(rows, width)
+
+    tables = []
+    used = set()
+    cursor = 0
+    for first, end, table, grid_used in candidates:
+        if first < cursor:
+            continue
+        before, before_used = _extract_layout_tables_v2(rows[cursor:first], width)
+        tables.extend(before)
+        used.update(cursor + j for j in before_used)
+        tables.append(table)
+        used.update(grid_used)
+        cursor = end
+    remaining, remaining_used = _extract_layout_tables_v2(rows[cursor:], width)
+    tables.extend(remaining)
+    used.update(cursor + j for j in remaining_used)
+    return tables, used
 
 
 def extract_spatial_tables(ocr_data):
