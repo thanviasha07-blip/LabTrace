@@ -1,0 +1,47 @@
+
+{
+  "experiment_name": "The simple pendulum",
+  "date": "12 Oct",
+  "aim": "To find out how the length of a pendulum affects its period.",
+  "equipment": [
+    "String",
+    "50 g mass",
+    "Clamp stand",
+    "Ruler",
+    "Stopwatch"
+  ],
+  "method": [
+    "Hang the mass on the string and measure the length L to the centre of the mass.",
+    "Pull it 10 degrees to the side and let go.",
+    "Time 10 swings, then divide by 10 to get the period T.",
+    "Repeat for five lengths, three times each."
+  ],
+  "tables": [
+    {
+      "title": "Results",
+      "columns": [
+        "L (cm)",
+        "10 swings (s)",
+        "T (s)"
+      ],
+      "rows": [
+        [20, 9.0, 0.90],
+        [40, 12.7, 1.27],
+        [60, 15.6, 1.56],
+        [80, 17.9, 1.79],
+        [100, 20.1, 2.01]
+      ]
+    }
+  ],
+  "calculations": [
+    "T = 2*pi*sqrt(L/g)"
+  ],
+  "result": "The longer the pendulum, the longer the period, but not in proportion: four times the length gives about twice the period.",
+  "precautions": [],
+  "errors": [
+    "Reaction time when starting and stopping the stopwatch.",
+    "Timing 10 swings instead of one makes this error ten times smaller."
+  ]
+}
+
+

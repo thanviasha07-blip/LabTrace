@@ -1,0 +1,60 @@
+{
+    "experiment_name": "Ohm’s Law",
+    "date": null,
+    "aim": null,
+    "equipment": [],
+    "method": [],
+    "tables": [
+        {
+            "title": "DATA TABLE 1",
+            "columns": [
+                "Reading",
+                "Voltage (V), constant R = 50",
+                "Current (A), constant R = 50",
+                "Voltage (V), constant R = 20",
+                "Current (A), constant R = 20"
+            ],
+            "rows": [
+                [
+                    1,
+                    2.69,
+                    5,
+                    1.71,
+                    5
+                ],
+                [
+                    2,
+                    2.15,
+                    4,
+                    1.37,
+                    4
+                ],
+                [
+                    3,
+                    1.64,
+                    3,
+                    1.03,
+                    3
+                ],
+                [
+                    4,
+                    1.11,
+                    2,
+                    0.69,
+                    2
+                ],
+                [
+                    5,
+                    0.8,
+                    1.5,
+                    0.52,
+                    1.5
+                ]
+            ]
+        }
+    ],
+    "calculations": [],
+    "result": null,
+    "precautions": [],
+    "errors": []
+}
