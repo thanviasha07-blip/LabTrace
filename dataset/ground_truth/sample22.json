@@ -1,0 +1,52 @@
+{
+  "experiment_name": "Simple Pendulum",
+  "date": "26 Dec 2026",
+  "aim": "Deliberately erroneous pendulum readings for validation testing.",
+  "equipment": [
+    "Pendulum bob",
+    "String",
+    "Stopwatch"
+  ],
+  "method": [
+    "Time 20 oscillations and compute T and T^2."
+  ],
+  "tables": [
+    {
+      "title": "Simple Pendulum Observations",
+      "columns": [
+        "L (cm)",
+        "Time for 20 oscillations (s)",
+        "Period T (s)",
+        "T^2 (s^2)"
+      ],
+      "rows": [
+        [
+          40,
+          25.4,
+          1.72,
+          2.96
+        ],
+        [
+          60,
+          31.0,
+          1.55,
+          3.1
+        ],
+        [
+          80,
+          35.8,
+          1.79,
+          3.2
+        ]
+      ]
+    }
+  ],
+  "calculations": [
+    "T = t/20"
+  ],
+  "result": "Contains intentional calculation errors for audit testing.",
+  "precautions": [],
+  "errors": [
+    "Deliberate miscalculation in rows 1 and 2."
+  ]
+}

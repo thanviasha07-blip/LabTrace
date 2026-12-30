@@ -1,0 +1,48 @@
+{
+  "experiment_name": "Vernier Calipers",
+  "date": "29 Dec 2026",
+  "aim": "Deliberately erroneous Vernier calipers reading table.",
+  "equipment": [
+    "Vernier calipers",
+    "Metal sphere"
+  ],
+  "method": [
+    "Record MSR, VSR, fractional reading, and total."
+  ],
+  "tables": [
+    {
+      "title": "Vernier Calipers Readings (LC = 0.01 cm)",
+      "columns": [
+        "S.No",
+        "MSR a (cm)",
+        "Vernier coincidence (n)",
+        "Fractional reading b = n x LC (cm)",
+        "Total reading a+b (cm)"
+      ],
+      "rows": [
+        [
+          1,
+          2.3,
+          4,
+          0.04,
+          2.74
+        ],
+        [
+          2,
+          2.3,
+          6,
+          0.09,
+          2.39
+        ]
+      ]
+    }
+  ],
+  "calculations": [
+    "Total = MSR + VSR * LC"
+  ],
+  "result": "Contains intentional Vernier arithmetic errors.",
+  "precautions": [],
+  "errors": [
+    "Deliberate decimal/addition errors."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "experiment_name": "Ohm's Law",
+  "date": "27 Dec 2026",
+  "aim": "Verify R = V / I for a fixed carbon resistor.",
+  "equipment": [
+    "DC power supply",
+    "Voltmeter",
+    "Milliammeter",
+    "Resistor"
+  ],
+  "method": [
+    "Record voltage V and current in mA, convert to A, compute R = V/I."
+  ],
+  "tables": [
+    {
+      "title": "Ohm's Law Observations",
+      "columns": [
+        "Voltage (V)",
+        "Current (mA)",
+        "Current (A)",
+        "Resistance R=V/I (Ω)"
+      ],
+      "rows": [
+        [
+          2.0,
+          200,
+          0.2,
+          10.0
+        ],
+        [
+          4.0,
+          400,
+          0.4,
+          10.0
+        ],
+        [
+          6.0,
+          600,
+          0.6,
+          10.0
+        ],
+        [
+          8.0,
+          800,
+          0.8,
+          10.0
+        ]
+      ]
+    }
+  ],
+  "calculations": [
+    "R = V / I"
+  ],
+  "result": "Constant resistance of 10.0 ohm verified.",
+  "precautions": [
+    "Close key only while reading."
+  ],
+  "errors": []
+}

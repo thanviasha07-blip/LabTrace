@@ -1,0 +1,1557 @@
+{
+  "pair_id": "pendulum_conflict_01",
+  "description": "Simple Pendulum: Raw vs. Preprocessed conflicting timing values (sample21 vs sample31)",
+  "image": "sample21.jpg",
+  "attempt_a_name": "raw",
+  "attempt_b_name": "processed",
+  "attempt_a": {
+    "experiment_name": "Simple Pendulum",
+    "date": "26 Dec 2026",
+    "aim": "Verify period relation T = t/20 and T^2 for five lengths.",
+    "equipment": [
+      "Pendulum bob",
+      "String",
+      "Stopwatch",
+      "Metre scale"
+    ],
+    "method": [
+      "Time 20 oscillations twice and compute mean t, period T, and T^2."
+    ],
+    "tables": [
+      {
+        "title": "Simple Pendulum Observations",
+        "columns": [
+          "L (cm)",
+          "Time for 20 oscillations (s)",
+          "Period T (s)",
+          "T^2 (s^2)"
+        ],
+        "rows": [
+          [
+            40,
+            25.4,
+            1.27,
+            1.61
+          ],
+          [
+            60,
+            31.0,
+            1.55,
+            2.4
+          ],
+          [
+            80,
+            35.8,
+            1.79,
+            3.2
+          ],
+          [
+            100,
+            40.2,
+            2.01,
+            4.04
+          ]
+        ]
+      }
+    ],
+    "calculations": [
+      "T = t/20"
+    ],
+    "result": "T^2 increases linearly with pendulum length L.",
+    "precautions": [
+      "Keep amplitude below 10 degrees."
+    ],
+    "errors": [
+      "Stopwatch reaction time."
+    ]
+  },
+  "attempt_b": {
+    "experiment_name": "Simple Pendulum",
+    "date": "30 Dec 2026",
+    "aim": "Alternate conflicting extraction record for conflict-detection demo.",
+    "equipment": [
+      "Pendulum bob",
+      "String",
+      "Stopwatch",
+      "Metre scale"
+    ],
+    "method": [
+      "Time 20 oscillations and compute T and T^2."
+    ],
+    "tables": [
+      {
+        "title": "Simple Pendulum Observations",
+        "columns": [
+          "L (cm)",
+          "Time for 20 oscillations (s)",
+          "Period T (s)",
+          "T^2 (s^2)"
+        ],
+        "rows": [
+          [
+            40,
+            25.4,
+            1.27,
+            1.61
+          ],
+          [
+            60,
+            31.8,
+            1.59,
+            2.53
+          ],
+          [
+            80,
+            35.8,
+            1.79,
+            3.2
+          ],
+          [
+            100,
+            40.9,
+            2.05,
+            4.2
+          ]
+        ]
+      }
+    ],
+    "calculations": [
+      "T = t/20"
+    ],
+    "result": "Alternate extraction attempt with conflicting trial timings.",
+    "precautions": [
+      "Keep amplitude below 10 degrees."
+    ],
+    "errors": [
+      "OCR decimal misread simulation on rows 2 and 4."
+    ]
+  },
+  "ocr_a": {
+    "source_path": "dataset/raw/sample21.jpg",
+    "engine_name": "synthetic-ocr-fixture",
+    "image_size": [
+      760,
+      1100
+    ],
+    "coordinate_space": "original",
+    "avg_confidence": 0.9262,
+    "blocks": [
+      {
+        "block_id": "b001",
+        "text": "Simple Pendulum",
+        "confidence": 0.96,
+        "bbox": [
+          [
+            101,
+            48
+          ],
+          [
+            346,
+            48
+          ],
+          [
+            346,
+            88
+          ],
+          [
+            101,
+            88
+          ]
+        ],
+        "row_index": 1,
+        "reading_order": 0,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b002",
+        "text": "Date: 26 Dec 2026",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            101,
+            107
+          ],
+          [
+            291,
+            107
+          ],
+          [
+            291,
+            135
+          ],
+          [
+            101,
+            135
+          ]
+        ],
+        "row_index": 2,
+        "reading_order": 1,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b003",
+        "text": "[SYNTHETIC VALID]",
+        "confidence": 0.9,
+        "bbox": [
+          [
+            726,
+            109
+          ],
+          [
+            906,
+            109
+          ],
+          [
+            906,
+            137
+          ],
+          [
+            726,
+            137
+          ]
+        ],
+        "row_index": 2,
+        "reading_order": 2,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b004",
+        "text": "Aim: Verify period relation T = t/20 and T^2 for five lengths.",
+        "confidence": 0.92,
+        "bbox": [
+          [
+            101,
+            164
+          ],
+          [
+            658,
+            164
+          ],
+          [
+            658,
+            195
+          ],
+          [
+            101,
+            195
+          ]
+        ],
+        "row_index": 3,
+        "reading_order": 3,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b005",
+        "text": "Simple Pendulum Observations",
+        "confidence": 0.95,
+        "bbox": [
+          [
+            101,
+            225
+          ],
+          [
+            451,
+            225
+          ],
+          [
+            451,
+            259
+          ],
+          [
+            101,
+            259
+          ]
+        ],
+        "row_index": 4,
+        "reading_order": 4,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b006",
+        "text": "L (cm)",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            101,
+            280
+          ],
+          [
+            172,
+            280
+          ],
+          [
+            172,
+            306
+          ],
+          [
+            101,
+            306
+          ]
+        ],
+        "row_index": 5,
+        "reading_order": 5,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b007",
+        "text": "Time for 20 oscillations (s)",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            336,
+            280
+          ],
+          [
+            575,
+            280
+          ],
+          [
+            575,
+            306
+          ],
+          [
+            336,
+            306
+          ]
+        ],
+        "row_index": 5,
+        "reading_order": 6,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b008",
+        "text": "Period T (s)",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            571,
+            280
+          ],
+          [
+            682,
+            280
+          ],
+          [
+            682,
+            306
+          ],
+          [
+            571,
+            306
+          ]
+        ],
+        "row_index": 5,
+        "reading_order": 7,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b009",
+        "text": "T^2 (s^2)",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            806,
+            280
+          ],
+          [
+            899,
+            280
+          ],
+          [
+            899,
+            306
+          ],
+          [
+            806,
+            306
+          ]
+        ],
+        "row_index": 5,
+        "reading_order": 8,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b010",
+        "text": "40",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            101,
+            324
+          ],
+          [
+            136,
+            324
+          ],
+          [
+            136,
+            351
+          ],
+          [
+            101,
+            351
+          ]
+        ],
+        "row_index": 6,
+        "reading_order": 9,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b011",
+        "text": "25.4",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            336,
+            324
+          ],
+          [
+            389,
+            324
+          ],
+          [
+            389,
+            351
+          ],
+          [
+            336,
+            351
+          ]
+        ],
+        "row_index": 6,
+        "reading_order": 10,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b012",
+        "text": "1.27",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            571,
+            324
+          ],
+          [
+            624,
+            324
+          ],
+          [
+            624,
+            350
+          ],
+          [
+            571,
+            350
+          ]
+        ],
+        "row_index": 6,
+        "reading_order": 11,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b013",
+        "text": "1.61",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            806,
+            324
+          ],
+          [
+            859,
+            324
+          ],
+          [
+            859,
+            351
+          ],
+          [
+            806,
+            351
+          ]
+        ],
+        "row_index": 6,
+        "reading_order": 12,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b014",
+        "text": "60",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            101,
+            370
+          ],
+          [
+            136,
+            370
+          ],
+          [
+            136,
+            397
+          ],
+          [
+            101,
+            397
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 13,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b015",
+        "text": "31.0",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            336,
+            370
+          ],
+          [
+            389,
+            370
+          ],
+          [
+            389,
+            397
+          ],
+          [
+            336,
+            397
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 14,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b016",
+        "text": "1.55",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            571,
+            370
+          ],
+          [
+            624,
+            370
+          ],
+          [
+            624,
+            397
+          ],
+          [
+            571,
+            397
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 15,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b017",
+        "text": "2.4",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            806,
+            370
+          ],
+          [
+            846,
+            370
+          ],
+          [
+            846,
+            396
+          ],
+          [
+            806,
+            396
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 16,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b018",
+        "text": "80",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            101,
+            416
+          ],
+          [
+            136,
+            416
+          ],
+          [
+            136,
+            443
+          ],
+          [
+            101,
+            443
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 17,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b019",
+        "text": "35.8",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            336,
+            416
+          ],
+          [
+            389,
+            416
+          ],
+          [
+            389,
+            443
+          ],
+          [
+            336,
+            443
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 18,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b020",
+        "text": "1.79",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            571,
+            416
+          ],
+          [
+            624,
+            416
+          ],
+          [
+            624,
+            442
+          ],
+          [
+            571,
+            442
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 19,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b021",
+        "text": "3.2",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            806,
+            416
+          ],
+          [
+            846,
+            416
+          ],
+          [
+            846,
+            443
+          ],
+          [
+            806,
+            443
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 20,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b022",
+        "text": "100",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            101,
+            462
+          ],
+          [
+            149,
+            462
+          ],
+          [
+            149,
+            489
+          ],
+          [
+            101,
+            489
+          ]
+        ],
+        "row_index": 8,
+        "reading_order": 21,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b023",
+        "text": "40.2",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            336,
+            462
+          ],
+          [
+            389,
+            462
+          ],
+          [
+            389,
+            489
+          ],
+          [
+            336,
+            489
+          ]
+        ],
+        "row_index": 8,
+        "reading_order": 22,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b024",
+        "text": "2.01",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            571,
+            462
+          ],
+          [
+            624,
+            462
+          ],
+          [
+            624,
+            489
+          ],
+          [
+            571,
+            489
+          ]
+        ],
+        "row_index": 8,
+        "reading_order": 23,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b025",
+        "text": "4.04",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            806,
+            462
+          ],
+          [
+            859,
+            462
+          ],
+          [
+            859,
+            489
+          ],
+          [
+            806,
+            489
+          ]
+        ],
+        "row_index": 8,
+        "reading_order": 24,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b026",
+        "text": "Result: T^2 increases linearly with pendulum length L.",
+        "confidence": 0.92,
+        "bbox": [
+          [
+            101,
+            541
+          ],
+          [
+            591,
+            541
+          ],
+          [
+            591,
+            570
+          ],
+          [
+            101,
+            570
+          ]
+        ],
+        "row_index": 10,
+        "reading_order": 25,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      }
+    ]
+  },
+  "ocr_b": {
+    "source_path": "dataset/raw/sample31.jpg",
+    "engine_name": "synthetic-ocr-fixture",
+    "image_size": [
+      760,
+      1100
+    ],
+    "coordinate_space": "original",
+    "avg_confidence": 0.9262,
+    "blocks": [
+      {
+        "block_id": "b001",
+        "text": "Simple Pendulum",
+        "confidence": 0.96,
+        "bbox": [
+          [
+            101,
+            48
+          ],
+          [
+            346,
+            48
+          ],
+          [
+            346,
+            88
+          ],
+          [
+            101,
+            88
+          ]
+        ],
+        "row_index": 1,
+        "reading_order": 0,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b002",
+        "text": "Date: 30 Dec 2026",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            101,
+            107
+          ],
+          [
+            291,
+            107
+          ],
+          [
+            291,
+            135
+          ],
+          [
+            101,
+            135
+          ]
+        ],
+        "row_index": 2,
+        "reading_order": 1,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b003",
+        "text": "[SYNTHETIC CONFLICT]",
+        "confidence": 0.9,
+        "bbox": [
+          [
+            726,
+            109
+          ],
+          [
+            944,
+            109
+          ],
+          [
+            944,
+            137
+          ],
+          [
+            726,
+            137
+          ]
+        ],
+        "row_index": 2,
+        "reading_order": 2,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b004",
+        "text": "Aim: Alternate conflicting extraction record for conflict-detection demo.",
+        "confidence": 0.92,
+        "bbox": [
+          [
+            101,
+            164
+          ],
+          [
+            792,
+            164
+          ],
+          [
+            792,
+            195
+          ],
+          [
+            101,
+            195
+          ]
+        ],
+        "row_index": 3,
+        "reading_order": 3,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b005",
+        "text": "Simple Pendulum Observations",
+        "confidence": 0.95,
+        "bbox": [
+          [
+            101,
+            225
+          ],
+          [
+            451,
+            225
+          ],
+          [
+            451,
+            259
+          ],
+          [
+            101,
+            259
+          ]
+        ],
+        "row_index": 4,
+        "reading_order": 4,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b006",
+        "text": "L (cm)",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            101,
+            280
+          ],
+          [
+            172,
+            280
+          ],
+          [
+            172,
+            306
+          ],
+          [
+            101,
+            306
+          ]
+        ],
+        "row_index": 5,
+        "reading_order": 5,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b007",
+        "text": "Time for 20 oscillations (s)",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            336,
+            280
+          ],
+          [
+            575,
+            280
+          ],
+          [
+            575,
+            306
+          ],
+          [
+            336,
+            306
+          ]
+        ],
+        "row_index": 5,
+        "reading_order": 6,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b008",
+        "text": "Period T (s)",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            571,
+            280
+          ],
+          [
+            682,
+            280
+          ],
+          [
+            682,
+            306
+          ],
+          [
+            571,
+            306
+          ]
+        ],
+        "row_index": 5,
+        "reading_order": 7,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b009",
+        "text": "T^2 (s^2)",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            806,
+            280
+          ],
+          [
+            899,
+            280
+          ],
+          [
+            899,
+            306
+          ],
+          [
+            806,
+            306
+          ]
+        ],
+        "row_index": 5,
+        "reading_order": 8,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b010",
+        "text": "40",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            101,
+            324
+          ],
+          [
+            136,
+            324
+          ],
+          [
+            136,
+            351
+          ],
+          [
+            101,
+            351
+          ]
+        ],
+        "row_index": 6,
+        "reading_order": 9,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b011",
+        "text": "25.4",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            336,
+            324
+          ],
+          [
+            389,
+            324
+          ],
+          [
+            389,
+            351
+          ],
+          [
+            336,
+            351
+          ]
+        ],
+        "row_index": 6,
+        "reading_order": 10,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b012",
+        "text": "1.27",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            571,
+            324
+          ],
+          [
+            624,
+            324
+          ],
+          [
+            624,
+            350
+          ],
+          [
+            571,
+            350
+          ]
+        ],
+        "row_index": 6,
+        "reading_order": 11,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b013",
+        "text": "1.61",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            806,
+            324
+          ],
+          [
+            859,
+            324
+          ],
+          [
+            859,
+            351
+          ],
+          [
+            806,
+            351
+          ]
+        ],
+        "row_index": 6,
+        "reading_order": 12,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b014",
+        "text": "60",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            101,
+            370
+          ],
+          [
+            136,
+            370
+          ],
+          [
+            136,
+            397
+          ],
+          [
+            101,
+            397
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 13,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b015",
+        "text": "31.8",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            336,
+            370
+          ],
+          [
+            389,
+            370
+          ],
+          [
+            389,
+            397
+          ],
+          [
+            336,
+            397
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 14,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b016",
+        "text": "1.59",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            571,
+            370
+          ],
+          [
+            624,
+            370
+          ],
+          [
+            624,
+            397
+          ],
+          [
+            571,
+            397
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 15,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b017",
+        "text": "2.53",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            806,
+            370
+          ],
+          [
+            859,
+            370
+          ],
+          [
+            859,
+            397
+          ],
+          [
+            806,
+            397
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 16,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b018",
+        "text": "80",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            101,
+            416
+          ],
+          [
+            136,
+            416
+          ],
+          [
+            136,
+            443
+          ],
+          [
+            101,
+            443
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 17,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b019",
+        "text": "35.8",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            336,
+            416
+          ],
+          [
+            389,
+            416
+          ],
+          [
+            389,
+            443
+          ],
+          [
+            336,
+            443
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 18,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b020",
+        "text": "1.79",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            571,
+            416
+          ],
+          [
+            624,
+            416
+          ],
+          [
+            624,
+            442
+          ],
+          [
+            571,
+            442
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 19,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b021",
+        "text": "3.2",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            806,
+            416
+          ],
+          [
+            846,
+            416
+          ],
+          [
+            846,
+            443
+          ],
+          [
+            806,
+            443
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 20,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b022",
+        "text": "100",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            101,
+            462
+          ],
+          [
+            149,
+            462
+          ],
+          [
+            149,
+            489
+          ],
+          [
+            101,
+            489
+          ]
+        ],
+        "row_index": 8,
+        "reading_order": 21,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b023",
+        "text": "40.9",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            336,
+            462
+          ],
+          [
+            389,
+            462
+          ],
+          [
+            389,
+            489
+          ],
+          [
+            336,
+            489
+          ]
+        ],
+        "row_index": 8,
+        "reading_order": 22,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b024",
+        "text": "2.05",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            571,
+            462
+          ],
+          [
+            624,
+            462
+          ],
+          [
+            624,
+            489
+          ],
+          [
+            571,
+            489
+          ]
+        ],
+        "row_index": 8,
+        "reading_order": 23,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b025",
+        "text": "4.2",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            806,
+            462
+          ],
+          [
+            846,
+            462
+          ],
+          [
+            846,
+            488
+          ],
+          [
+            806,
+            488
+          ]
+        ],
+        "row_index": 8,
+        "reading_order": 24,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b026",
+        "text": "Result: Alternate extraction attempt with conflicting trial timings.",
+        "confidence": 0.92,
+        "bbox": [
+          [
+            101,
+            541
+          ],
+          [
+            700,
+            541
+          ],
+          [
+            700,
+            570
+          ],
+          [
+            101,
+            570
+          ]
+        ],
+        "row_index": 10,
+        "reading_order": 25,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      }
+    ]
+  }
+}

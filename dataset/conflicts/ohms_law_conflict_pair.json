@@ -1,0 +1,1439 @@
+{
+  "pair_id": "ohms_law_conflict_01",
+  "description": "Ohm's Law: Valid vs. deliberately misread decimal/resistance attempt (sample23 vs sample24)",
+  "image": "sample23.jpg",
+  "attempt_a_name": "raw",
+  "attempt_b_name": "processed",
+  "attempt_a": {
+    "experiment_name": "Ohm's Law",
+    "date": "27 Dec 2026",
+    "aim": "Verify R = V / I for a fixed carbon resistor.",
+    "equipment": [
+      "DC power supply",
+      "Voltmeter",
+      "Milliammeter",
+      "Resistor"
+    ],
+    "method": [
+      "Record voltage V and current in mA, convert to A, compute R = V/I."
+    ],
+    "tables": [
+      {
+        "title": "Ohm's Law Observations",
+        "columns": [
+          "Voltage (V)",
+          "Current (mA)",
+          "Current (A)",
+          "Resistance R=V/I (Ω)"
+        ],
+        "rows": [
+          [
+            2.0,
+            200,
+            0.2,
+            10.0
+          ],
+          [
+            4.0,
+            400,
+            0.4,
+            10.0
+          ],
+          [
+            6.0,
+            600,
+            0.6,
+            10.0
+          ],
+          [
+            8.0,
+            800,
+            0.8,
+            10.0
+          ]
+        ]
+      }
+    ],
+    "calculations": [
+      "R = V / I"
+    ],
+    "result": "Constant resistance of 10.0 ohm verified.",
+    "precautions": [
+      "Close key only while reading."
+    ],
+    "errors": []
+  },
+  "attempt_b": {
+    "experiment_name": "Ohm's Law",
+    "date": "27 Dec 2026",
+    "aim": "Deliberately erroneous Ohm's Law conversion and resistance table.",
+    "equipment": [
+      "DC supply",
+      "Voltmeter",
+      "Ammeter",
+      "Resistor"
+    ],
+    "method": [
+      "Record V, I (mA), I (A), and compute R = V/I."
+    ],
+    "tables": [
+      {
+        "title": "Ohm's Law Observations",
+        "columns": [
+          "Voltage (V)",
+          "Current (mA)",
+          "Current (A)",
+          "Resistance R=V/I (Ω)"
+        ],
+        "rows": [
+          [
+            2.0,
+            200,
+            0.02,
+            10.0
+          ],
+          [
+            4.0,
+            400,
+            0.4,
+            16.0
+          ],
+          [
+            6.0,
+            600,
+            0.6,
+            10.0
+          ]
+        ]
+      }
+    ],
+    "calculations": [
+      "R = V / I"
+    ],
+    "result": "Contains intentional unit and division errors.",
+    "precautions": [],
+    "errors": [
+      "Deliberate decimal slip and resistance error."
+    ]
+  },
+  "ocr_a": {
+    "source_path": "dataset/raw/sample23.jpg",
+    "engine_name": "synthetic-ocr-fixture",
+    "image_size": [
+      760,
+      1100
+    ],
+    "coordinate_space": "original",
+    "avg_confidence": 0.9262,
+    "blocks": [
+      {
+        "block_id": "b001",
+        "text": "Ohm's Law",
+        "confidence": 0.96,
+        "bbox": [
+          [
+            101,
+            48
+          ],
+          [
+            255,
+            48
+          ],
+          [
+            255,
+            83
+          ],
+          [
+            101,
+            83
+          ]
+        ],
+        "row_index": 1,
+        "reading_order": 0,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b002",
+        "text": "Date: 27 Dec 2026",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            101,
+            107
+          ],
+          [
+            291,
+            107
+          ],
+          [
+            291,
+            135
+          ],
+          [
+            101,
+            135
+          ]
+        ],
+        "row_index": 2,
+        "reading_order": 1,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b003",
+        "text": "[SYNTHETIC VALID]",
+        "confidence": 0.9,
+        "bbox": [
+          [
+            726,
+            109
+          ],
+          [
+            906,
+            109
+          ],
+          [
+            906,
+            137
+          ],
+          [
+            726,
+            137
+          ]
+        ],
+        "row_index": 2,
+        "reading_order": 2,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b004",
+        "text": "Aim: Verify R = V / I for a fixed carbon resistor.",
+        "confidence": 0.92,
+        "bbox": [
+          [
+            101,
+            164
+          ],
+          [
+            532,
+            164
+          ],
+          [
+            532,
+            194
+          ],
+          [
+            101,
+            194
+          ]
+        ],
+        "row_index": 3,
+        "reading_order": 3,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b005",
+        "text": "Ohm's Law Observations",
+        "confidence": 0.95,
+        "bbox": [
+          [
+            101,
+            225
+          ],
+          [
+            378,
+            225
+          ],
+          [
+            378,
+            255
+          ],
+          [
+            101,
+            255
+          ]
+        ],
+        "row_index": 4,
+        "reading_order": 4,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b006",
+        "text": "Voltage (V)",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            101,
+            280
+          ],
+          [
+            213,
+            280
+          ],
+          [
+            213,
+            308
+          ],
+          [
+            101,
+            308
+          ]
+        ],
+        "row_index": 5,
+        "reading_order": 5,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b007",
+        "text": "Current (mA)",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            336,
+            280
+          ],
+          [
+            465,
+            280
+          ],
+          [
+            465,
+            306
+          ],
+          [
+            336,
+            306
+          ]
+        ],
+        "row_index": 5,
+        "reading_order": 6,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b008",
+        "text": "Current (A)",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            571,
+            280
+          ],
+          [
+            684,
+            280
+          ],
+          [
+            684,
+            306
+          ],
+          [
+            571,
+            306
+          ]
+        ],
+        "row_index": 5,
+        "reading_order": 7,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b009",
+        "text": "Resistance R=V/I (Ω)",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            806,
+            280
+          ],
+          [
+            997,
+            280
+          ],
+          [
+            997,
+            306
+          ],
+          [
+            806,
+            306
+          ]
+        ],
+        "row_index": 5,
+        "reading_order": 8,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b010",
+        "text": "2.0",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            101,
+            324
+          ],
+          [
+            141,
+            324
+          ],
+          [
+            141,
+            351
+          ],
+          [
+            101,
+            351
+          ]
+        ],
+        "row_index": 6,
+        "reading_order": 9,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b011",
+        "text": "200",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            336,
+            324
+          ],
+          [
+            384,
+            324
+          ],
+          [
+            384,
+            351
+          ],
+          [
+            336,
+            351
+          ]
+        ],
+        "row_index": 6,
+        "reading_order": 10,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b012",
+        "text": "0.2",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            571,
+            324
+          ],
+          [
+            611,
+            324
+          ],
+          [
+            611,
+            351
+          ],
+          [
+            571,
+            351
+          ]
+        ],
+        "row_index": 6,
+        "reading_order": 11,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b013",
+        "text": "10.0",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            806,
+            324
+          ],
+          [
+            859,
+            324
+          ],
+          [
+            859,
+            351
+          ],
+          [
+            806,
+            351
+          ]
+        ],
+        "row_index": 6,
+        "reading_order": 12,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b014",
+        "text": "4.0",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            101,
+            370
+          ],
+          [
+            141,
+            370
+          ],
+          [
+            141,
+            397
+          ],
+          [
+            101,
+            397
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 13,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b015",
+        "text": "400",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            336,
+            370
+          ],
+          [
+            384,
+            370
+          ],
+          [
+            384,
+            397
+          ],
+          [
+            336,
+            397
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 14,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b016",
+        "text": "0.4",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            571,
+            370
+          ],
+          [
+            611,
+            370
+          ],
+          [
+            611,
+            397
+          ],
+          [
+            571,
+            397
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 15,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b017",
+        "text": "10.0",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            806,
+            370
+          ],
+          [
+            859,
+            370
+          ],
+          [
+            859,
+            397
+          ],
+          [
+            806,
+            397
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 16,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b018",
+        "text": "6.0",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            101,
+            416
+          ],
+          [
+            141,
+            416
+          ],
+          [
+            141,
+            443
+          ],
+          [
+            101,
+            443
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 17,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b019",
+        "text": "600",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            336,
+            416
+          ],
+          [
+            384,
+            416
+          ],
+          [
+            384,
+            443
+          ],
+          [
+            336,
+            443
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 18,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b020",
+        "text": "0.6",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            571,
+            416
+          ],
+          [
+            611,
+            416
+          ],
+          [
+            611,
+            443
+          ],
+          [
+            571,
+            443
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 19,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b021",
+        "text": "10.0",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            806,
+            416
+          ],
+          [
+            859,
+            416
+          ],
+          [
+            859,
+            443
+          ],
+          [
+            806,
+            443
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 20,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b022",
+        "text": "8.0",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            101,
+            462
+          ],
+          [
+            141,
+            462
+          ],
+          [
+            141,
+            489
+          ],
+          [
+            101,
+            489
+          ]
+        ],
+        "row_index": 8,
+        "reading_order": 21,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b023",
+        "text": "800",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            336,
+            462
+          ],
+          [
+            384,
+            462
+          ],
+          [
+            384,
+            489
+          ],
+          [
+            336,
+            489
+          ]
+        ],
+        "row_index": 8,
+        "reading_order": 22,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b024",
+        "text": "0.8",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            571,
+            462
+          ],
+          [
+            611,
+            462
+          ],
+          [
+            611,
+            489
+          ],
+          [
+            571,
+            489
+          ]
+        ],
+        "row_index": 8,
+        "reading_order": 23,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b025",
+        "text": "10.0",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            806,
+            462
+          ],
+          [
+            859,
+            462
+          ],
+          [
+            859,
+            489
+          ],
+          [
+            806,
+            489
+          ]
+        ],
+        "row_index": 8,
+        "reading_order": 24,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b026",
+        "text": "Result: Constant resistance of 10.0 ohm verified.",
+        "confidence": 0.92,
+        "bbox": [
+          [
+            101,
+            541
+          ],
+          [
+            549,
+            541
+          ],
+          [
+            549,
+            567
+          ],
+          [
+            101,
+            567
+          ]
+        ],
+        "row_index": 10,
+        "reading_order": 25,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      }
+    ]
+  },
+  "ocr_b": {
+    "source_path": "dataset/raw/sample24.jpg",
+    "engine_name": "synthetic-ocr-fixture",
+    "image_size": [
+      760,
+      1100
+    ],
+    "coordinate_space": "original",
+    "avg_confidence": 0.9255,
+    "blocks": [
+      {
+        "block_id": "b001",
+        "text": "Ohm's Law",
+        "confidence": 0.96,
+        "bbox": [
+          [
+            101,
+            48
+          ],
+          [
+            255,
+            48
+          ],
+          [
+            255,
+            83
+          ],
+          [
+            101,
+            83
+          ]
+        ],
+        "row_index": 1,
+        "reading_order": 0,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b002",
+        "text": "Date: 27 Dec 2026",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            101,
+            107
+          ],
+          [
+            291,
+            107
+          ],
+          [
+            291,
+            135
+          ],
+          [
+            101,
+            135
+          ]
+        ],
+        "row_index": 2,
+        "reading_order": 1,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b003",
+        "text": "[SYNTHETIC ERROR TEST]",
+        "confidence": 0.9,
+        "bbox": [
+          [
+            726,
+            109
+          ],
+          [
+            962,
+            109
+          ],
+          [
+            962,
+            137
+          ],
+          [
+            726,
+            137
+          ]
+        ],
+        "row_index": 2,
+        "reading_order": 2,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b004",
+        "text": "Aim: Deliberately erroneous Ohm's Law conversion and resistance table.",
+        "confidence": 0.92,
+        "bbox": [
+          [
+            101,
+            164
+          ],
+          [
+            778,
+            164
+          ],
+          [
+            778,
+            194
+          ],
+          [
+            101,
+            194
+          ]
+        ],
+        "row_index": 3,
+        "reading_order": 3,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b005",
+        "text": "Ohm's Law Observations",
+        "confidence": 0.95,
+        "bbox": [
+          [
+            101,
+            225
+          ],
+          [
+            378,
+            225
+          ],
+          [
+            378,
+            255
+          ],
+          [
+            101,
+            255
+          ]
+        ],
+        "row_index": 4,
+        "reading_order": 4,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b006",
+        "text": "Voltage (V)",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            101,
+            280
+          ],
+          [
+            213,
+            280
+          ],
+          [
+            213,
+            308
+          ],
+          [
+            101,
+            308
+          ]
+        ],
+        "row_index": 5,
+        "reading_order": 5,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b007",
+        "text": "Current (mA)",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            336,
+            280
+          ],
+          [
+            465,
+            280
+          ],
+          [
+            465,
+            306
+          ],
+          [
+            336,
+            306
+          ]
+        ],
+        "row_index": 5,
+        "reading_order": 6,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b008",
+        "text": "Current (A)",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            571,
+            280
+          ],
+          [
+            684,
+            280
+          ],
+          [
+            684,
+            306
+          ],
+          [
+            571,
+            306
+          ]
+        ],
+        "row_index": 5,
+        "reading_order": 7,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b009",
+        "text": "Resistance R=V/I (Ω)",
+        "confidence": 0.91,
+        "bbox": [
+          [
+            806,
+            280
+          ],
+          [
+            997,
+            280
+          ],
+          [
+            997,
+            306
+          ],
+          [
+            806,
+            306
+          ]
+        ],
+        "row_index": 5,
+        "reading_order": 8,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b010",
+        "text": "2.0",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            101,
+            324
+          ],
+          [
+            141,
+            324
+          ],
+          [
+            141,
+            351
+          ],
+          [
+            101,
+            351
+          ]
+        ],
+        "row_index": 6,
+        "reading_order": 9,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b011",
+        "text": "200",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            336,
+            324
+          ],
+          [
+            384,
+            324
+          ],
+          [
+            384,
+            351
+          ],
+          [
+            336,
+            351
+          ]
+        ],
+        "row_index": 6,
+        "reading_order": 10,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b012",
+        "text": "0.02",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            571,
+            324
+          ],
+          [
+            624,
+            324
+          ],
+          [
+            624,
+            351
+          ],
+          [
+            571,
+            351
+          ]
+        ],
+        "row_index": 6,
+        "reading_order": 11,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b013",
+        "text": "10.0",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            806,
+            324
+          ],
+          [
+            859,
+            324
+          ],
+          [
+            859,
+            351
+          ],
+          [
+            806,
+            351
+          ]
+        ],
+        "row_index": 6,
+        "reading_order": 12,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b014",
+        "text": "4.0",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            101,
+            370
+          ],
+          [
+            141,
+            370
+          ],
+          [
+            141,
+            397
+          ],
+          [
+            101,
+            397
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 13,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b015",
+        "text": "400",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            336,
+            370
+          ],
+          [
+            384,
+            370
+          ],
+          [
+            384,
+            397
+          ],
+          [
+            336,
+            397
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 14,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b016",
+        "text": "0.4",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            571,
+            370
+          ],
+          [
+            611,
+            370
+          ],
+          [
+            611,
+            397
+          ],
+          [
+            571,
+            397
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 15,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b017",
+        "text": "16.0",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            806,
+            370
+          ],
+          [
+            859,
+            370
+          ],
+          [
+            859,
+            397
+          ],
+          [
+            806,
+            397
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 16,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b018",
+        "text": "6.0",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            101,
+            416
+          ],
+          [
+            141,
+            416
+          ],
+          [
+            141,
+            443
+          ],
+          [
+            101,
+            443
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 17,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b019",
+        "text": "600",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            336,
+            416
+          ],
+          [
+            384,
+            416
+          ],
+          [
+            384,
+            443
+          ],
+          [
+            336,
+            443
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 18,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b020",
+        "text": "0.6",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            571,
+            416
+          ],
+          [
+            611,
+            416
+          ],
+          [
+            611,
+            443
+          ],
+          [
+            571,
+            443
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 19,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b021",
+        "text": "10.0",
+        "confidence": 0.93,
+        "bbox": [
+          [
+            806,
+            416
+          ],
+          [
+            859,
+            416
+          ],
+          [
+            859,
+            443
+          ],
+          [
+            806,
+            443
+          ]
+        ],
+        "row_index": 7,
+        "reading_order": 20,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      },
+      {
+        "block_id": "b022",
+        "text": "Result: Contains intentional unit and division errors.",
+        "confidence": 0.92,
+        "bbox": [
+          [
+            101,
+            495
+          ],
+          [
+            576,
+            495
+          ],
+          [
+            576,
+            521
+          ],
+          [
+            101,
+            521
+          ]
+        ],
+        "row_index": 9,
+        "reading_order": 21,
+        "needs_review": false,
+        "engine_name": "synthetic-ocr-fixture"
+      }
+    ]
+  }
+}
