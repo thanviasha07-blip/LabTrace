@@ -1,0 +1,1701 @@
+{
+  "paired_samples": 20,
+  "evaluated_samples": 20,
+  "status_counts": {
+    "CONFLICTS_FOUND": 12,
+    "INCONCLUSIVE": 6,
+    "AGREEMENT": 2
+  },
+  "totals": {
+    "conflict_count": 27,
+    "alignment_issue_count": 19,
+    "compared_fields": 61,
+    "matched_tables": 6,
+    "matched_rows": 5,
+    "matched_cells": 25
+  },
+  "missing_left": [],
+  "missing_right": [],
+  "failures": {},
+  "results": {
+    "sample01": {
+      "status": "CONFLICTS_FOUND",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 6,
+        "alignment_issue_count": 1,
+        "compared_fields": 8,
+        "matched_tables": 1,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 2,
+        "by_type": {
+          "TEXT_DISAGREEMENT": 2,
+          "LIST_DISAGREEMENT": 3,
+          "COLUMN_SET_DISAGREEMENT": 1
+        }
+      },
+      "conflicts": [
+        {
+          "conflict_id": "C0001",
+          "type": "TEXT_DISAGREEMENT",
+          "reason": "The extracted field text differs; semantic correctness is unknown.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "aim",
+              "value": "to find oint hois the length of c penctintum affects its periocd."
+            },
+            {
+              "attempt": "processed",
+              "field_path": "aim",
+              "value": "to find oint hois the length of ca pendintam affects its periocd."
+            }
+          ]
+        },
+        {
+          "conflict_id": "C0002",
+          "type": "TEXT_DISAGREEMENT",
+          "reason": "The extracted field text differs; semantic correctness is unknown.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "result",
+              "value": "the lonper the penctiulum, the longer the periodd, biut not in proportion: four times the length gives aboint tisice the period. This agrees iith =2π 2 8"
+            },
+            {
+              "attempt": "processed",
+              "field_path": "result",
+              "value": "the longer the pencturtium, the longer the periocd, bint not in proportion: four times the length gives cbout tisice the period. This agrees isith =2π 2 9 trrorsi reaction time ishen starting anod stopping the stopisatch. Timing iO sisings instead of one mahes this"
+            }
+          ]
+        },
+        {
+          "conflict_id": "C0003",
+          "type": "LIST_DISAGREEMENT",
+          "reason": "The extracted lists differ; individual items were not positionally matched.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "equipment",
+              "value": [
+                "string",
+                "so g mess",
+                "clamp stand",
+                "ruler",
+                "stopisatch"
+              ]
+            },
+            {
+              "attempt": "processed",
+              "field_path": "equipment",
+              "value": [
+                "string",
+                "so g mess",
+                "clamp stand",
+                "ruter",
+                "stopisetch"
+              ]
+            }
+          ]
+        },
+        {
+          "conflict_id": "C0004",
+          "type": "LIST_DISAGREEMENT",
+          "reason": "The extracted lists differ; individual items were not positionally matched.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "method",
+              "value": [
+                "tlang the mees on the string anal mecsure the length L to the centre of theomeass.",
+                "Pull it 1oto the side and let go.",
+                "Time lO sisings, then cdivide by no to get the period.",
+                "Repeat for five lengths, three times ecach."
+              ]
+            },
+            {
+              "attempt": "processed",
+              "field_path": "method",
+              "value": [
+                "tang the meess on the string anad mecesure the length L to the centre of themeass.",
+                "Pull it 1oto the side and let go.",
+                "Time 1o sirings, then divide by sO to get the periodT.",
+                "Repeat for five lengths, three times ecch."
+              ]
+            }
+          ]
+        },
+        {
+          "conflict_id": "C0005",
+          "type": "LIST_DISAGREEMENT",
+          "reason": "The extracted lists differ; individual items were not positionally matched.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "errors",
+              "value": [
+                "reaction time ishen starting ancd stopping the",
+                "stopisatch. Timing iO sisings instead of one mehes this",
+                "ten times simelier.",
+                "handtextai.com"
+              ]
+            },
+            {
+              "attempt": "processed",
+              "field_path": "errors",
+              "value": [
+                "ten times smeelier.",
+                "handtextai.com"
+              ]
+            }
+          ]
+        },
+        {
+          "conflict_id": "C0006",
+          "type": "COLUMN_SET_DISAGREEMENT",
+          "reason": "Matched tables have different extracted headers.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "tables[0].columns",
+              "value": [
+                "∠(cm)",
+                "10 sisings (s)",
+                "r(s)"
+              ]
+            },
+            {
+              "attempt": "processed",
+              "field_path": "tables[0].columns",
+              "value": [
+                "∠(cm)",
+                "10 siings (s.)",
+                "r(s)"
+              ]
+            }
+          ],
+          "table_alignment": "unique_exact_title"
+        }
+      ],
+      "alignment_issues": [
+        {
+          "type": "ROW_ALIGNMENT_UNCERTAIN",
+          "reason": "No unique, unambiguous shared row identifier; numeric rows were not matched by position.",
+          "left_table": "tables[0]",
+          "right_table": "tables[0]",
+          "candidate_keys": []
+        }
+      ],
+      "input_files": [
+        "outputs/benchmark/sample01_raw.json",
+        "outputs/benchmark/sample01_processed.json"
+      ]
+    },
+    "sample02": {
+      "status": "CONFLICTS_FOUND",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 3,
+        "alignment_issue_count": 1,
+        "compared_fields": 3,
+        "matched_tables": 0,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 6,
+        "by_type": {
+          "TEXT_DISAGREEMENT": 2,
+          "MISSING_VALUE": 1
+        }
+      },
+      "conflicts": [
+        {
+          "conflict_id": "C0001",
+          "type": "TEXT_DISAGREEMENT",
+          "reason": "The extracted field text differs; semantic correctness is unknown.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "date",
+              "value": "//"
+            },
+            {
+              "attempt": "processed",
+              "field_path": "date",
+              "value": "/ ,"
+            }
+          ]
+        },
+        {
+          "conflict_id": "C0002",
+          "type": "TEXT_DISAGREEMENT",
+          "reason": "The extracted field text differs; semantic correctness is unknown.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "result",
+              "value": "The radin of cuivatac of thc giuen conven 8ugacs i 18.5cm PRE CAUTIONS Che acrew dnould mone preegy citn out frictios 21 -Cne deieo dhould bp moued im sane ciection to cavoid back-lash caror.t -lue dcrw."
+            },
+            {
+              "attempt": "processed",
+              "field_path": "result",
+              "value": "The radis of cavaturc af the giuen conver δugacc is 18.5 cm PRE CAUTIONS tie ocre dhould mone freegy citnouf ficto 2)-cne deeo dhould bp moued im daoe clirection to cavoid back-lach caaor.ct -lue dcrew."
+            }
+          ]
+        },
+        {
+          "conflict_id": "C0003",
+          "type": "MISSING_VALUE",
+          "reason": "One attempt has no value for this field.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "calculations",
+              "value": [
+                "1) find vale oh in cach bervation cnd secodd",
+                "io coln5.",
+                "2s Find meon df valec g h recoxded columns-",
+                "meem salue f a=h1+h₂+h3m)=06yom=0m",
+                "3",
+                "3caleulat R=e^{2+h Cm =18.5cm",
+                "6h 2"
+              ]
+            },
+            {
+              "attempt": "processed",
+              "field_path": "calculations",
+              "value": []
+            }
+          ]
+        }
+      ],
+      "alignment_issues": [
+        {
+          "type": "TABLE_ALIGNMENT_UNCERTAIN",
+          "reason": "Some tables cannot be safely matched by unique title or informative headers.",
+          "left_tables": [
+            {
+              "index": 0,
+              "title": "",
+              "headers": [
+                "Column 1",
+                "Column 2",
+                "Column 3",
+                "Column 4",
+                "Column 5",
+                "Column 6"
+              ]
+            }
+          ],
+          "right_tables": [
+            {
+              "index": 0,
+              "title": "",
+              "headers": [
+                "Column 1",
+                "Column 2",
+                "Column 3",
+                "Column 4",
+                "Column 5",
+                "Column 6"
+              ]
+            }
+          ]
+        }
+      ],
+      "input_files": [
+        "outputs/benchmark/sample02_raw.json",
+        "outputs/benchmark/sample02_processed.json"
+      ]
+    },
+    "sample03": {
+      "status": "INCONCLUSIVE",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 0,
+        "alignment_issue_count": 1,
+        "compared_fields": 0,
+        "matched_tables": 0,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 9,
+        "by_type": {}
+      },
+      "conflicts": [],
+      "alignment_issues": [
+        {
+          "type": "TABLE_ALIGNMENT_UNCERTAIN",
+          "reason": "Some tables cannot be safely matched by unique title or informative headers.",
+          "left_tables": [
+            {
+              "index": 0,
+              "title": "",
+              "headers": [
+                "KE = \\ Mass",
+                "$h_{v^{}$ Positioncn)",
+                "Nelacitycs",
+                "fsce(v)"
+              ]
+            },
+            {
+              "index": 1,
+              "title": "",
+              "headers": [
+                "Column 1",
+                "KF Force",
+                "D∴,tanceCm) vekdy Distance",
+                "Column 4"
+              ]
+            },
+            {
+              "index": 2,
+              "title": "",
+              "headers": [
+                "Column 1",
+                "1esDiste",
+                "20ch nasssB9"
+              ]
+            }
+          ],
+          "right_tables": [
+            {
+              "index": 0,
+              "title": "",
+              "headers": [
+                "KE = \\ Mass",
+                "$h{V^{2}$ Positioncn)",
+                "Nelacitycs)",
+                "fsce(v)"
+              ]
+            },
+            {
+              "index": 1,
+              "title": "",
+              "headers": [
+                "Column 1",
+                "KF Force",
+                "D∴,tanceCm) vekdy Distance",
+                "Column 4"
+              ]
+            },
+            {
+              "index": 2,
+              "title": "",
+              "headers": [
+                "1<ENs Disthe",
+                "20ch nass=S-"
+              ]
+            }
+          ]
+        }
+      ],
+      "input_files": [
+        "outputs/benchmark/sample03_raw.json",
+        "outputs/benchmark/sample03_processed.json"
+      ]
+    },
+    "sample04": {
+      "status": "CONFLICTS_FOUND",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 2,
+        "alignment_issue_count": 1,
+        "compared_fields": 2,
+        "matched_tables": 0,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 7,
+        "by_type": {
+          "TEXT_DISAGREEMENT": 2
+        }
+      },
+      "conflicts": [
+        {
+          "conflict_id": "C0001",
+          "type": "TEXT_DISAGREEMENT",
+          "reason": "The extracted field text differs; semantic correctness is unknown.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "date",
+              "value": "Expt No. 2 Page No.05"
+            },
+            {
+              "attempt": "processed",
+              "field_path": "date",
+              "value": "Expt No. 2 Page No. 05"
+            }
+          ]
+        },
+        {
+          "conflict_id": "C0002",
+          "type": "TEXT_DISAGREEMENT",
+          "reason": "The extracted field text differs; semantic correctness is unknown.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "result",
+              "value": "the focal length of the gim comven lens is 15.4lm."
+            },
+            {
+              "attempt": "processed",
+              "field_path": "result",
+              "value": "the focal length of the guen conver lend is 15.4lm."
+            }
+          ]
+        }
+      ],
+      "alignment_issues": [
+        {
+          "type": "TABLE_ALIGNMENT_UNCERTAIN",
+          "reason": "Some tables cannot be safely matched by unique title or informative headers.",
+          "left_tables": [
+            {
+              "index": 0,
+              "title": "Sbservation Table",
+              "headers": [
+                "Column 1",
+                "sNo Ogject Distance (w) cm",
+                "Image Distamce (v) em",
+                "x=u+v (cm)",
+                "y-uxv (cm^{)",
+                "Column 6"
+              ]
+            }
+          ],
+          "right_tables": [
+            {
+              "index": 0,
+              "title": "Sbservation Iable",
+              "headers": [
+                "Column 1",
+                "(w)cm",
+                "(v) em",
+                "x =uv (cm)",
+                "y.uxv (cm)",
+                "F{y(cm$"
+              ]
+            }
+          ]
+        }
+      ],
+      "input_files": [
+        "outputs/benchmark/sample04_raw.json",
+        "outputs/benchmark/sample04_processed.json"
+      ]
+    },
+    "sample05": {
+      "status": "CONFLICTS_FOUND",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 1,
+        "alignment_issue_count": 1,
+        "compared_fields": 1,
+        "matched_tables": 0,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 8,
+        "by_type": {
+          "LIST_DISAGREEMENT": 1
+        }
+      },
+      "conflicts": [
+        {
+          "conflict_id": "C0001",
+          "type": "LIST_DISAGREEMENT",
+          "reason": "The extracted lists differ; individual items were not positionally matched.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "calculations",
+              "value": [
+                "From the plot of ~"
+              ]
+            },
+            {
+              "attempt": "processed",
+              "field_path": "calculations",
+              "value": [
+                "From the plot of T~1"
+              ]
+            }
+          ]
+        }
+      ],
+      "alignment_issues": [
+        {
+          "type": "TABLE_ALIGNMENT_UNCERTAIN",
+          "reason": "Some tables cannot be safely matched by unique title or informative headers.",
+          "left_tables": [
+            {
+              "index": 0,
+              "title": "",
+              "headers": [
+                "SN",
+                "Column 2",
+                "Oscillations 2",
+                "Mean",
+                "Time Period (T) $ffrc{{}",
+                "I cm 43",
+                "$T^{2}$ $s_^{}$",
+                "Oscillations 2",
+                "Mean",
+                "Time Period(T) Sec",
+                "1 Cm $S_{2}C{^}$",
+                "72 2}$"
+              ]
+            },
+            {
+              "index": 1,
+              "title": "Table1.3 formeasurementofgandk",
+              "headers": [
+                "Side",
+                "OA",
+                "OD",
+                "Slope OA O\\rD$",
+                "g= $4π}$ slope",
+                "ax2)=\\o$ cm"
+              ]
+            }
+          ],
+          "right_tables": [
+            {
+              "index": 0,
+              "title": "Table 1.1 for the measurement of/and T",
+              "headers": [
+                "SN",
+                "Column 2",
+                "Oscillations",
+                "Mean",
+                "Time Period (7) ffrac{}{}",
+                "1 cm 45",
+                "$T{2}$ $S_^{}$",
+                "172 Cmse",
+                "Oscillations 2",
+                "Mean",
+                "Time Period (7) Sec",
+                "! Cm",
+                "72 $S_a{2}C^}$",
+                "${}$"
+              ]
+            },
+            {
+              "index": 1,
+              "title": "Table 1.3 for measurement of g and k",
+              "headers": [
+                "Side",
+                "OA",
+                "OD",
+                "Slope OA OD$",
+                "g= 4$ slope",
+                "(a22)=√oD cm"
+              ]
+            }
+          ]
+        }
+      ],
+      "input_files": [
+        "outputs/benchmark/sample05_raw.json",
+        "outputs/benchmark/sample05_processed.json"
+      ]
+    },
+    "sample06": {
+      "status": "CONFLICTS_FOUND",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 2,
+        "alignment_issue_count": 1,
+        "compared_fields": 2,
+        "matched_tables": 0,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 7,
+        "by_type": {
+          "TEXT_DISAGREEMENT": 2
+        }
+      },
+      "conflicts": [
+        {
+          "conflict_id": "C0001",
+          "type": "TEXT_DISAGREEMENT",
+          "reason": "The extracted field text differs; semantic correctness is unknown.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "date",
+              "value": "Expt No. 2 Page No.05"
+            },
+            {
+              "attempt": "processed",
+              "field_path": "date",
+              "value": "Expt No. 2 Page No. 05"
+            }
+          ]
+        },
+        {
+          "conflict_id": "C0002",
+          "type": "TEXT_DISAGREEMENT",
+          "reason": "The extracted field text differs; semantic correctness is unknown.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "result",
+              "value": "the focal length of the gim comven lens is 15.4lm."
+            },
+            {
+              "attempt": "processed",
+              "field_path": "result",
+              "value": "the focal length of the guen conver lend is 15.4lm."
+            }
+          ]
+        }
+      ],
+      "alignment_issues": [
+        {
+          "type": "TABLE_ALIGNMENT_UNCERTAIN",
+          "reason": "Some tables cannot be safely matched by unique title or informative headers.",
+          "left_tables": [
+            {
+              "index": 0,
+              "title": "Sbservation Table",
+              "headers": [
+                "Column 1",
+                "sNo Ogject Distance (w) cm",
+                "Image Distamce (v) em",
+                "x=u+v (cm)",
+                "y-uxv (cm^{)",
+                "Column 6"
+              ]
+            }
+          ],
+          "right_tables": [
+            {
+              "index": 0,
+              "title": "Sbservation Iable",
+              "headers": [
+                "Column 1",
+                "(w)cm",
+                "(v) em",
+                "x =uv (cm)",
+                "y.uxv (cm)",
+                "F{y(cm$"
+              ]
+            }
+          ]
+        }
+      ],
+      "input_files": [
+        "outputs/benchmark/sample06_raw.json",
+        "outputs/benchmark/sample06_processed.json"
+      ]
+    },
+    "sample07": {
+      "status": "CONFLICTS_FOUND",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 1,
+        "alignment_issue_count": 1,
+        "compared_fields": 0,
+        "matched_tables": 0,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 9,
+        "by_type": {
+          "TABLE_COUNT_DISAGREEMENT": 1
+        }
+      },
+      "conflicts": [
+        {
+          "conflict_id": "C0001",
+          "type": "TABLE_COUNT_DISAGREEMENT",
+          "reason": "The attempts extracted different numbers of tables.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "tables",
+              "value": 2
+            },
+            {
+              "attempt": "processed",
+              "field_path": "tables",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "alignment_issues": [
+        {
+          "type": "TABLE_ALIGNMENT_UNCERTAIN",
+          "reason": "Some tables cannot be safely matched by unique title or informative headers.",
+          "left_tables": [
+            {
+              "index": 0,
+              "title": "ORSERVATION TABLE",
+              "headers": [
+                "Column 1",
+                "u(cm)",
+                "w(cm)",
+                "peu",
+                "Column 5"
+              ]
+            },
+            {
+              "index": 1,
+              "title": "",
+              "headers": [
+                "Column 1",
+                "Column 2",
+                "Column 3",
+                "Column 4",
+                "Column 5",
+                "Column 6"
+              ]
+            }
+          ],
+          "right_tables": [
+            {
+              "index": 0,
+              "title": "OBSERVATION TABLE",
+              "headers": [
+                "Column 1",
+                "u(m)",
+                "w(cm)",
+                "De w",
+                "a1",
+                "f=号"
+              ]
+            }
+          ]
+        }
+      ],
+      "input_files": [
+        "outputs/benchmark/sample07_raw.json",
+        "outputs/benchmark/sample07_processed.json"
+      ]
+    },
+    "sample08": {
+      "status": "CONFLICTS_FOUND",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 2,
+        "alignment_issue_count": 0,
+        "compared_fields": 3,
+        "matched_tables": 0,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 6,
+        "by_type": {
+          "TEXT_DISAGREEMENT": 2
+        }
+      },
+      "conflicts": [
+        {
+          "conflict_id": "C0001",
+          "type": "TEXT_DISAGREEMENT",
+          "reason": "The extracted field text differs; semantic correctness is unknown.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "date",
+              "value": "Experiment No."
+            },
+            {
+              "attempt": "processed",
+              "field_path": "date",
+              "value": "Experiment No"
+            }
+          ]
+        },
+        {
+          "conflict_id": "C0002",
+          "type": "TEXT_DISAGREEMENT",
+          "reason": "The extracted field text differs; semantic correctness is unknown.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "aim",
+              "value": "al the expeximent:- Toacing tho poth a a oau od baht basing thorough a sieactangular glaus slab far dilforort incidonce angle asolsaction,angle of embigonce and inferpacof thesesult。"
+            },
+            {
+              "attempt": "processed",
+              "field_path": "aim",
+              "value": "al the expeximent :- Tuacing thepothoa aauol baht bausing thoioughl aeactangula gla slabgao dilloon anlea incidence Measso the analdal incidepce solsoctionangle al emegonce and interpoof therosult."
+            }
+          ]
+        }
+      ],
+      "alignment_issues": [],
+      "input_files": [
+        "outputs/benchmark/sample08_raw.json",
+        "outputs/benchmark/sample08_processed.json"
+      ]
+    },
+    "sample09": {
+      "status": "INCONCLUSIVE",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 0,
+        "alignment_issue_count": 1,
+        "compared_fields": 0,
+        "matched_tables": 0,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 9,
+        "by_type": {}
+      },
+      "conflicts": [],
+      "alignment_issues": [
+        {
+          "type": "TABLE_ALIGNMENT_UNCERTAIN",
+          "reason": "Some tables cannot be safely matched by unique title or informative headers.",
+          "left_tables": [
+            {
+              "index": 0,
+              "title": "",
+              "headers": [
+                "S.NO",
+                "3a(m)",
+                "Co) ney cderee",
+                "bnp(m og",
+                "ad (cm)",
+                "-To dakorane ha catin ga spha 2.s s C g"
+              ]
+            },
+            {
+              "index": 1,
+              "title": "",
+              "headers": [
+                "rabe-o d the l of t os pae S-00",
+                "MARO (m)",
+                "5) veen",
+                "=a.5scm b=rucCon)",
+                "oh(m)",
+                "ic a to p of me a 7 o g"
+              ]
+            }
+          ],
+          "right_tables": [
+            {
+              "index": 0,
+              "title": "",
+              "headers": [
+                "SNO Tie a7o",
+                "0(m)",
+                "ves etrelsere",
+                "bonz(m) f",
+                "ald (cm)",
+                "To dakorne gha catin ga sp 2s s C g t"
+              ]
+            },
+            {
+              "index": 1,
+              "title": "",
+              "headers": [
+                "S-N",
+                "$M_}$",
+                "5 e",
+                "r=rc(m)",
+                "oh(m",
+                "at d 7C o"
+              ]
+            }
+          ]
+        }
+      ],
+      "input_files": [
+        "outputs/benchmark/sample09_raw.json",
+        "outputs/benchmark/sample09_processed.json"
+      ]
+    },
+    "sample10": {
+      "status": "AGREEMENT",
+      "review_required": false,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 0,
+        "alignment_issue_count": 0,
+        "compared_fields": 1,
+        "matched_tables": 0,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 8,
+        "by_type": {}
+      },
+      "conflicts": [],
+      "alignment_issues": [],
+      "input_files": [
+        "outputs/benchmark/sample10_raw.json",
+        "outputs/benchmark/sample10_processed.json"
+      ]
+    },
+    "sample11": {
+      "status": "CONFLICTS_FOUND",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 3,
+        "alignment_issue_count": 0,
+        "compared_fields": 4,
+        "matched_tables": 0,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 5,
+        "by_type": {
+          "TEXT_DISAGREEMENT": 1,
+          "LIST_DISAGREEMENT": 2
+        }
+      },
+      "conflicts": [
+        {
+          "conflict_id": "C0001",
+          "type": "TEXT_DISAGREEMENT",
+          "reason": "The extracted field text differs; semantic correctness is unknown.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "experiment_name",
+              "value": "OHM'S LAW"
+            },
+            {
+              "attempt": "processed",
+              "field_path": "experiment_name",
+              "value": "OHM'SLAW"
+            }
+          ]
+        },
+        {
+          "conflict_id": "C0002",
+          "type": "LIST_DISAGREEMENT",
+          "reason": "The extracted lists differ; individual items were not positionally matched.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "equipment",
+              "value": [
+                "Two wires of unknownresistance",
+                "Battery",
+                "Voltmeter",
+                "Milliammeter",
+                "Rheostat",
+                "Plug key.",
+                "Connecting wires",
+                "Piece of sandpaper"
+              ]
+            },
+            {
+              "attempt": "processed",
+              "field_path": "equipment",
+              "value": [
+                "Two wires of unknownresistance",
+                "Battery",
+                "Voltmeter",
+                "Milliammeter",
+                "Rheostat",
+                "Plug key",
+                "Connecting wires",
+                "Piece of sandpaper"
+              ]
+            }
+          ]
+        },
+        {
+          "conflict_id": "C0003",
+          "type": "LIST_DISAGREEMENT",
+          "reason": "The extracted lists differ; individual items were not positionally matched.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "method",
+              "value": [
+                "Clean the ends of the connecting wire with the help of sandpaper to remove any insulating coating on them.",
+                "Connect the resistance,rheostat, battery, key, voltmeter, and ammeter as shown in the figure.",
+                "Make sure that the pointers in the voltmeter and milliammeter coincide with the zero mark on the measuring scale. If not, adjust the pointer to coincide with the zero mark by adjusting the screw provided at the base using a scr ewdriver. 1"
+              ]
+            },
+            {
+              "attempt": "processed",
+              "field_path": "method",
+              "value": [
+                "Clean the ends of the connecting wire with the help of sandpaper to remove any insulating coating on them.",
+                "Connect the resistance,rheostat,battery, key, voltmeter, and ammeter as shown in the figure.",
+                "Make sure that the pointers in the voltmeter and milliammeter coincide with the zero mark on the measuring scale. If not, adjust the pointer to coincide with the zero mark by adjusting the screw provided at the base using a scr ewdriver. 1"
+              ]
+            }
+          ]
+        }
+      ],
+      "alignment_issues": [],
+      "input_files": [
+        "outputs/benchmark/sample11_raw.json",
+        "outputs/benchmark/sample11_processed.json"
+      ]
+    },
+    "sample12": {
+      "status": "INCONCLUSIVE",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 0,
+        "alignment_issue_count": 1,
+        "compared_fields": 1,
+        "matched_tables": 1,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 9,
+        "by_type": {}
+      },
+      "conflicts": [],
+      "alignment_issues": [
+        {
+          "type": "ROW_ALIGNMENT_UNCERTAIN",
+          "reason": "No unique, unambiguous shared row identifier; numeric rows were not matched by position.",
+          "left_table": "tables[0]",
+          "right_table": "tables[0]",
+          "candidate_keys": [
+            "Wavelength (nm)"
+          ]
+        }
+      ],
+      "input_files": [
+        "outputs/benchmark/sample12_raw.json",
+        "outputs/benchmark/sample12_processed.json"
+      ]
+    },
+    "sample13": {
+      "status": "CONFLICTS_FOUND",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 1,
+        "alignment_issue_count": 1,
+        "compared_fields": 2,
+        "matched_tables": 0,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 7,
+        "by_type": {
+          "MISSING_VALUE": 1
+        }
+      },
+      "conflicts": [
+        {
+          "conflict_id": "C0001",
+          "type": "MISSING_VALUE",
+          "reason": "One attempt has no value for this field.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "date",
+              "value": null
+            },
+            {
+              "attempt": "processed",
+              "field_path": "date",
+              "value": "26"
+            }
+          ]
+        }
+      ],
+      "alignment_issues": [
+        {
+          "type": "TABLE_ALIGNMENT_UNCERTAIN",
+          "reason": "Some tables cannot be safely matched by unique title or informative headers.",
+          "left_tables": [
+            {
+              "index": 0,
+              "title": "Table 1: 200Ω Reistor Table 2:100Ω Resistor",
+              "headers": [
+                "Voltage V",
+                "mA",
+                "Current A",
+                "Voltage V",
+                "mA",
+                "Current A"
+              ]
+            }
+          ],
+          "right_tables": [
+            {
+              "index": 0,
+              "title": "Table 1: 200 Ω Renistor Table 2: 100 Ω Resistor",
+              "headers": [
+                "Voltage V",
+                "mA",
+                "Current A",
+                "Voltage V",
+                "mA",
+                "Current A"
+              ]
+            }
+          ]
+        }
+      ],
+      "input_files": [
+        "outputs/benchmark/sample13_raw.json",
+        "outputs/benchmark/sample13_processed.json"
+      ]
+    },
+    "sample14": {
+      "status": "AGREEMENT",
+      "review_required": false,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 0,
+        "alignment_issue_count": 0,
+        "compared_fields": 25,
+        "matched_tables": 1,
+        "matched_rows": 5,
+        "matched_cells": 25,
+        "both_missing_skipped": 10,
+        "by_type": {}
+      },
+      "conflicts": [],
+      "alignment_issues": [],
+      "input_files": [
+        "outputs/benchmark/sample14_raw.json",
+        "outputs/benchmark/sample14_processed.json"
+      ]
+    },
+    "sample15": {
+      "status": "CONFLICTS_FOUND",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 2,
+        "alignment_issue_count": 3,
+        "compared_fields": 3,
+        "matched_tables": 2,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 8,
+        "by_type": {
+          "TABLE_COUNT_DISAGREEMENT": 1,
+          "COLUMN_SET_DISAGREEMENT": 1
+        }
+      },
+      "conflicts": [
+        {
+          "conflict_id": "C0001",
+          "type": "TABLE_COUNT_DISAGREEMENT",
+          "reason": "The attempts extracted different numbers of tables.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "tables",
+              "value": 3
+            },
+            {
+              "attempt": "processed",
+              "field_path": "tables",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "conflict_id": "C0002",
+          "type": "COLUMN_SET_DISAGREEMENT",
+          "reason": "Matched tables have different extracted headers.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "tables[0].columns",
+              "value": [
+                "Voltage",
+                "Current (mA)",
+                "Current (A)"
+              ]
+            },
+            {
+              "attempt": "processed",
+              "field_path": "tables[0].columns",
+              "value": [
+                "Voltage (A)",
+                "Current (mA)",
+                "Current (A)"
+              ]
+            }
+          ],
+          "table_alignment": "unique_exact_title"
+        }
+      ],
+      "alignment_issues": [
+        {
+          "type": "TABLE_ALIGNMENT_UNCERTAIN",
+          "reason": "Some tables cannot be safely matched by unique title or informative headers.",
+          "left_tables": [
+            {
+              "index": 2,
+              "title": "",
+              "headers": [
+                "Nominal value",
+                "Measured value (Ω)",
+                "% Error"
+              ]
+            }
+          ],
+          "right_tables": []
+        },
+        {
+          "type": "ROW_ALIGNMENT_UNCERTAIN",
+          "reason": "No unique, unambiguous shared row identifier; numeric rows were not matched by position.",
+          "left_table": "tables[0]",
+          "right_table": "tables[0]",
+          "candidate_keys": []
+        },
+        {
+          "type": "ROW_ALIGNMENT_UNCERTAIN",
+          "reason": "No unique, unambiguous shared row identifier; numeric rows were not matched by position.",
+          "left_table": "tables[1]",
+          "right_table": "tables[1]",
+          "candidate_keys": []
+        }
+      ],
+      "input_files": [
+        "outputs/benchmark/sample15_raw.json",
+        "outputs/benchmark/sample15_processed.json"
+      ]
+    },
+    "sample16": {
+      "status": "INCONCLUSIVE",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 0,
+        "alignment_issue_count": 1,
+        "compared_fields": 1,
+        "matched_tables": 0,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 8,
+        "by_type": {}
+      },
+      "conflicts": [],
+      "alignment_issues": [
+        {
+          "type": "TABLE_ALIGNMENT_UNCERTAIN",
+          "reason": "Some tables cannot be safely matched by unique title or informative headers.",
+          "left_tables": [
+            {
+              "index": 0,
+              "title": "",
+              "headers": [
+                "TI Reading",
+                "DATA TABLE2 Unknown Resistance Voltage V{(",
+                "Current I ()"
+              ]
+            }
+          ],
+          "right_tables": [
+            {
+              "index": 0,
+              "title": "",
+              "headers": [
+                "Reading",
+                "Voltage V_{ )",
+                "Current I, )"
+              ]
+            }
+          ]
+        }
+      ],
+      "input_files": [
+        "outputs/benchmark/sample16_raw.json",
+        "outputs/benchmark/sample16_processed.json"
+      ]
+    },
+    "sample17": {
+      "status": "CONFLICTS_FOUND",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 1,
+        "alignment_issue_count": 1,
+        "compared_fields": 2,
+        "matched_tables": 0,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 7,
+        "by_type": {
+          "MISSING_VALUE": 1
+        }
+      },
+      "conflicts": [
+        {
+          "conflict_id": "C0001",
+          "type": "MISSING_VALUE",
+          "reason": "One attempt has no value for this field.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "calculations",
+              "value": [
+                "Slope of lines Percent ecror from R",
+                "(show work)",
+                "Don't forget units",
+                "(continued)",
+                "305"
+              ]
+            },
+            {
+              "attempt": "processed",
+              "field_path": "calculations",
+              "value": []
+            }
+          ]
+        }
+      ],
+      "alignment_issues": [
+        {
+          "type": "TABLE_ALIGNMENT_UNCERTAIN",
+          "reason": "Some tables cannot be safely matched by unique title or informative headers.",
+          "left_tables": [
+            {
+              "index": 0,
+              "title": "",
+              "headers": [
+                "Reading",
+                "Constant R, Voltage V()",
+                "50 Curont /(A)",
+                "Coestant R Voltage V()",
+                "30 Carrent I,(A)"
+              ]
+            }
+          ],
+          "right_tables": [
+            {
+              "index": 0,
+              "title": "",
+              "headers": [
+                "Realing",
+                "Veltage V,()",
+                "CumtI(A",
+                "Comstant Rr30 Veltage V()",
+                "Cument I,(A)"
+              ]
+            }
+          ]
+        }
+      ],
+      "input_files": [
+        "outputs/benchmark/sample17_raw.json",
+        "outputs/benchmark/sample17_processed.json"
+      ]
+    },
+    "sample18": {
+      "status": "CONFLICTS_FOUND",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 3,
+        "alignment_issue_count": 2,
+        "compared_fields": 3,
+        "matched_tables": 1,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 7,
+        "by_type": {
+          "MISSING_VALUE": 1,
+          "LIST_DISAGREEMENT": 1,
+          "COLUMN_SET_DISAGREEMENT": 1
+        }
+      },
+      "conflicts": [
+        {
+          "conflict_id": "C0001",
+          "type": "MISSING_VALUE",
+          "reason": "One attempt has no value for this field.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "experiment_name",
+              "value": "Simple Pendulum experiment"
+            },
+            {
+              "attempt": "processed",
+              "field_path": "experiment_name",
+              "value": null
+            }
+          ]
+        },
+        {
+          "conflict_id": "C0002",
+          "type": "LIST_DISAGREEMENT",
+          "reason": "The extracted lists differ; individual items were not positionally matched.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "errors",
+              "value": [
+                "(write any four):"
+              ]
+            },
+            {
+              "attempt": "processed",
+              "field_path": "errors",
+              "value": [
+                "(write any four):",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "conflict_id": "C0003",
+          "type": "COLUMN_SET_DISAGREEMENT",
+          "reason": "Matched tables have different extracted headers.",
+          "status": "REVIEW_REQUIRED",
+          "observations": [
+            {
+              "attempt": "raw",
+              "field_path": "tables[0].columns",
+              "value": [
+                "Column 1",
+                "t1",
+                "t2",
+                "T",
+                "Column 5"
+              ]
+            },
+            {
+              "attempt": "processed",
+              "field_path": "tables[0].columns",
+              "value": [
+                "Column 1",
+                "t1",
+                "t2",
+                "Column 4",
+                "Column 5"
+              ]
+            }
+          ],
+          "table_alignment": "unique_exact_title"
+        }
+      ],
+      "alignment_issues": [
+        {
+          "type": "HEADER_ALIGNMENT_UNCERTAIN",
+          "reason": "Duplicate, blank or placeholder headers were excluded.",
+          "left_table": "tables[0]",
+          "right_table": "tables[0]"
+        },
+        {
+          "type": "ROW_ALIGNMENT_UNCERTAIN",
+          "reason": "No unique, unambiguous shared row identifier; numeric rows were not matched by position.",
+          "left_table": "tables[0]",
+          "right_table": "tables[0]",
+          "candidate_keys": []
+        }
+      ],
+      "input_files": [
+        "outputs/benchmark/sample18_raw.json",
+        "outputs/benchmark/sample18_processed.json"
+      ]
+    },
+    "sample19": {
+      "status": "INCONCLUSIVE",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 0,
+        "alignment_issue_count": 1,
+        "compared_fields": 0,
+        "matched_tables": 0,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 9,
+        "by_type": {}
+      },
+      "conflicts": [],
+      "alignment_issues": [
+        {
+          "type": "TABLE_ALIGNMENT_UNCERTAIN",
+          "reason": "Some tables cannot be safely matched by unique title or informative headers.",
+          "left_tables": [
+            {
+              "index": 0,
+              "title": "",
+              "headers": [
+                "Target Length (cm)",
+                "10°",
+                "20°",
+                "40°",
+                "50°",
+                "70°",
+                "80°"
+              ]
+            }
+          ],
+          "right_tables": [
+            {
+              "index": 0,
+              "title": "",
+              "headers": [
+                "Column 1",
+                "Column 2",
+                "Column 3",
+                "Column 4",
+                "Column 5",
+                "Column 6",
+                "Column 7",
+                "Column 8"
+              ]
+            }
+          ]
+        }
+      ],
+      "input_files": [
+        "outputs/benchmark/sample19_raw.json",
+        "outputs/benchmark/sample19_processed.json"
+      ]
+    },
+    "sample20": {
+      "status": "INCONCLUSIVE",
+      "review_required": true,
+      "attempts": [
+        "raw",
+        "processed"
+      ],
+      "summary": {
+        "conflict_count": 0,
+        "alignment_issue_count": 1,
+        "compared_fields": 0,
+        "matched_tables": 0,
+        "matched_rows": 0,
+        "matched_cells": 0,
+        "both_missing_skipped": 9,
+        "by_type": {}
+      },
+      "conflicts": [],
+      "alignment_issues": [
+        {
+          "type": "TABLE_ALIGNMENT_UNCERTAIN",
+          "reason": "Some tables cannot be safely matched by unique title or informative headers.",
+          "left_tables": [
+            {
+              "index": 0,
+              "title": "Table 1.6",
+              "headers": [
+                "Length of pndulum,(/cm",
+                "Time for 2ocomplte oscillations,/s +1",
+                "$t}$",
+                "taveragl",
+                "T/s",
+                "$T^{2}{2}$"
+              ]
+            }
+          ],
+          "right_tables": [
+            {
+              "index": 0,
+              "title": "Table 1.6 Draw w/ prc",
+              "headers": [
+                "Length of pendolum,(lcm",
+                "+,",
+                "Time for2cople oscllaions, $t_}$",
+                "taverags",
+                "T/s",
+                "$T^{2}{2}$"
+              ]
+            }
+          ]
+        }
+      ],
+      "input_files": [
+        "outputs/benchmark/sample20_raw.json",
+        "outputs/benchmark/sample20_processed.json"
+      ]
+    }
+  }
+}
