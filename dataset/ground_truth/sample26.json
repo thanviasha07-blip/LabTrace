@@ -1,0 +1,49 @@
+{
+  "experiment_name": "Convex Lens",
+  "date": "28 Dec 2026",
+  "aim": "Deliberately erroneous convex lens focal length calculation.",
+  "equipment": [
+    "Optical bench",
+    "Convex lens",
+    "Needle"
+  ],
+  "method": [
+    "Compute u+v, uv, and f = uv/(u+v)."
+  ],
+  "tables": [
+    {
+      "title": "Convex Lens Observations",
+      "columns": [
+        "u (cm)",
+        "v (cm)",
+        "q = u+v (cm)",
+        "p = uv (cm^2)",
+        "f = p/q (cm)"
+      ],
+      "rows": [
+        [
+          20.0,
+          20.0,
+          42.0,
+          400.0,
+          12.5
+        ],
+        [
+          15.0,
+          30.0,
+          45.0,
+          450.0,
+          10.0
+        ]
+      ]
+    }
+  ],
+  "calculations": [
+    "f = uv/(u+v)"
+  ],
+  "result": "Contains intentional lens sum and focal length errors.",
+  "precautions": [],
+  "errors": [
+    "Deliberate addition and division errors."
+  ]
+}

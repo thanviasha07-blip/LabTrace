@@ -1,0 +1,53 @@
+{
+  "experiment_name": "Ohm's Law",
+  "date": "27 Dec 2026",
+  "aim": "Deliberately erroneous Ohm's Law conversion and resistance table.",
+  "equipment": [
+    "DC supply",
+    "Voltmeter",
+    "Ammeter",
+    "Resistor"
+  ],
+  "method": [
+    "Record V, I (mA), I (A), and compute R = V/I."
+  ],
+  "tables": [
+    {
+      "title": "Ohm's Law Observations",
+      "columns": [
+        "Voltage (V)",
+        "Current (mA)",
+        "Current (A)",
+        "Resistance R=V/I (Ω)"
+      ],
+      "rows": [
+        [
+          2.0,
+          200,
+          0.02,
+          10.0
+        ],
+        [
+          4.0,
+          400,
+          0.4,
+          16.0
+        ],
+        [
+          6.0,
+          600,
+          0.6,
+          10.0
+        ]
+      ]
+    }
+  ],
+  "calculations": [
+    "R = V / I"
+  ],
+  "result": "Contains intentional unit and division errors.",
+  "precautions": [],
+  "errors": [
+    "Deliberate decimal slip and resistance error."
+  ]
+}

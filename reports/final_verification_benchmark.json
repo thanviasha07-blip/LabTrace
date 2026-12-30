@@ -1,0 +1,410 @@
+{
+  "summary": {
+    "total_files": 31,
+    "unique_images": 30,
+    "duplicate_files": 1,
+    "synthetic_samples": 11,
+    "development_samples": 20,
+    "validation_status_counts": {
+      "PASS": 8,
+      "WARNING": 12,
+      "FAIL": 8,
+      "NOT_APPLICABLE": 3
+    },
+    "verification_status_counts": {
+      "WARNING": 18,
+      "FAIL": 8,
+      "VERIFIED": 5
+    },
+    "conflict_demo_status_counts": {
+      "CONFLICTS_FOUND": 2
+    }
+  },
+  "samples": [
+    {
+      "sample": "sample01",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "The simple pendulum",
+      "validation_status": "PASS",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.5727,
+      "image_quality": 0.7938
+    },
+    {
+      "sample": "sample02",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "Unlabelled",
+      "validation_status": "WARNING",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.584,
+      "image_quality": 0.8665
+    },
+    {
+      "sample": "sample03",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "Lab #8",
+      "validation_status": "WARNING",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.5758,
+      "image_quality": 0.7934
+    },
+    {
+      "sample": "sample04",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "Unlabelled",
+      "validation_status": "FAIL",
+      "verification_status": "FAIL",
+      "failed_rules": "LEN002, LEN003",
+      "avg_confidence": 0.5653,
+      "image_quality": 0.7165
+    },
+    {
+      "sample": "sample05",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "Unlabelled",
+      "validation_status": "WARNING",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.568,
+      "image_quality": 0.7371
+    },
+    {
+      "sample": "sample06",
+      "origin": "development",
+      "duplicate": true,
+      "experiment": "Unlabelled",
+      "validation_status": "FAIL",
+      "verification_status": "FAIL",
+      "failed_rules": "LEN002, LEN003",
+      "avg_confidence": 0.5653,
+      "image_quality": 0.7165
+    },
+    {
+      "sample": "sample07",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "Unlabelled",
+      "validation_status": "FAIL",
+      "verification_status": "FAIL",
+      "failed_rules": "LEN003",
+      "avg_confidence": 0.5699,
+      "image_quality": 0.7298
+    },
+    {
+      "sample": "sample08",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "Refraction of light through glass slab",
+      "validation_status": "NOT_APPLICABLE",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.5874,
+      "image_quality": 0.9495
+    },
+    {
+      "sample": "sample09",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "Unlabelled",
+      "validation_status": "WARNING",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.5633,
+      "image_quality": 0.7064
+    },
+    {
+      "sample": "sample10",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "Unlabelled",
+      "validation_status": "NOT_APPLICABLE",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.0,
+      "image_quality": 0.8371
+    },
+    {
+      "sample": "sample11",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "OHM’S LAW",
+      "validation_status": "NOT_APPLICABLE",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.5664,
+      "image_quality": 0.8092
+    },
+    {
+      "sample": "sample12",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "Unlabelled",
+      "validation_status": "WARNING",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.6088,
+      "image_quality": 0.9694
+    },
+    {
+      "sample": "sample13",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "Ohm’s Law",
+      "validation_status": "WARNING",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.5896,
+      "image_quality": 0.8619
+    },
+    {
+      "sample": "sample14",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "Unlabelled",
+      "validation_status": "PASS",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.5808,
+      "image_quality": 0.8312
+    },
+    {
+      "sample": "sample15",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "Ohm’s Law",
+      "validation_status": "WARNING",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.5946,
+      "image_quality": 0.8953
+    },
+    {
+      "sample": "sample16",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "Ohm’s Law",
+      "validation_status": "WARNING",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.597,
+      "image_quality": 0.9054
+    },
+    {
+      "sample": "sample17",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "Ohm’s Law",
+      "validation_status": "WARNING",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.6051,
+      "image_quality": 0.9636
+    },
+    {
+      "sample": "sample18",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "Simple Pendulum experiment",
+      "validation_status": "WARNING",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.5914,
+      "image_quality": 0.8807
+    },
+    {
+      "sample": "sample19",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "A Simple Pendulum (at small angles): Length, Gravity, and Time",
+      "validation_status": "WARNING",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.5959,
+      "image_quality": 0.8895
+    },
+    {
+      "sample": "sample20",
+      "origin": "development",
+      "duplicate": false,
+      "experiment": "Unlabelled",
+      "validation_status": "PASS",
+      "verification_status": "VERIFIED",
+      "failed_rules": "None",
+      "avg_confidence": 0.6064,
+      "image_quality": 0.9646
+    },
+    {
+      "sample": "sample21",
+      "origin": "synthetic",
+      "duplicate": false,
+      "experiment": "Simple Pendulum",
+      "validation_status": "PASS",
+      "verification_status": "VERIFIED",
+      "failed_rules": "None",
+      "avg_confidence": 0.7745,
+      "image_quality": 0.9228
+    },
+    {
+      "sample": "sample22",
+      "origin": "synthetic",
+      "duplicate": false,
+      "experiment": "Simple Pendulum",
+      "validation_status": "FAIL",
+      "verification_status": "FAIL",
+      "failed_rules": "PEN001, PEN003",
+      "avg_confidence": 0.7737,
+      "image_quality": 0.9256
+    },
+    {
+      "sample": "sample23",
+      "origin": "synthetic",
+      "duplicate": false,
+      "experiment": "Ohm's Law",
+      "validation_status": "PASS",
+      "verification_status": "VERIFIED",
+      "failed_rules": "None",
+      "avg_confidence": 0.7719,
+      "image_quality": 0.9195
+    },
+    {
+      "sample": "sample24",
+      "origin": "synthetic",
+      "duplicate": false,
+      "experiment": "Ohm's Law",
+      "validation_status": "FAIL",
+      "verification_status": "FAIL",
+      "failed_rules": "OHM001, OHM002",
+      "avg_confidence": 0.7639,
+      "image_quality": 0.9223
+    },
+    {
+      "sample": "sample25",
+      "origin": "synthetic",
+      "duplicate": false,
+      "experiment": "Convex Lens",
+      "validation_status": "PASS",
+      "verification_status": "VERIFIED",
+      "failed_rules": "None",
+      "avg_confidence": 0.7337,
+      "image_quality": 0.9208
+    },
+    {
+      "sample": "sample26",
+      "origin": "synthetic",
+      "duplicate": false,
+      "experiment": "Convex Lens",
+      "validation_status": "FAIL",
+      "verification_status": "FAIL",
+      "failed_rules": "LEN001, LEN003",
+      "avg_confidence": 0.7728,
+      "image_quality": 0.9204
+    },
+    {
+      "sample": "sample27",
+      "origin": "synthetic",
+      "duplicate": false,
+      "experiment": "Vernier Calipers",
+      "validation_status": "PASS",
+      "verification_status": "VERIFIED",
+      "failed_rules": "None",
+      "avg_confidence": 0.7642,
+      "image_quality": 0.9263
+    },
+    {
+      "sample": "sample28",
+      "origin": "synthetic",
+      "duplicate": false,
+      "experiment": "Vernier Calipers",
+      "validation_status": "FAIL",
+      "verification_status": "FAIL",
+      "failed_rules": "VER001, VER002",
+      "avg_confidence": 0.7757,
+      "image_quality": 0.9252
+    },
+    {
+      "sample": "sample29",
+      "origin": "synthetic",
+      "duplicate": false,
+      "experiment": "Spherometer",
+      "validation_status": "WARNING",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.7516,
+      "image_quality": 0.9189
+    },
+    {
+      "sample": "sample30",
+      "origin": "synthetic",
+      "duplicate": false,
+      "experiment": "Spherometer",
+      "validation_status": "FAIL",
+      "verification_status": "FAIL",
+      "failed_rules": "GEN003",
+      "avg_confidence": 0.7567,
+      "image_quality": 0.9195
+    },
+    {
+      "sample": "sample31",
+      "origin": "synthetic",
+      "duplicate": false,
+      "experiment": "Simple Pendulum",
+      "validation_status": "PASS",
+      "verification_status": "WARNING",
+      "failed_rules": "None",
+      "avg_confidence": 0.77,
+      "image_quality": 0.9275
+    }
+  ],
+  "conflict_demos": [
+    {
+      "pair": "ohms_law_conflict_01",
+      "conflict_status": "CONFLICTS_FOUND",
+      "conflict_count": 7,
+      "failed_rules_on_primary": []
+    },
+    {
+      "pair": "pendulum_conflict_01",
+      "conflict_status": "CONFLICTS_FOUND",
+      "conflict_count": 11,
+      "failed_rules_on_primary": []
+    }
+  ],
+  "degradation_tests": [
+    {
+      "condition": "clean",
+      "quality_score": 0.9228,
+      "blur_score": 982.94,
+      "noise_level": 1.47,
+      "warnings": "None"
+    },
+    {
+      "condition": "blurred_15x15",
+      "quality_score": 0.5264,
+      "blur_score": 1.14,
+      "noise_level": 0.02,
+      "warnings": "blur_detected, low_contrast"
+    },
+    {
+      "condition": "rotated_12deg",
+      "quality_score": 0.9186,
+      "blur_score": 529.44,
+      "noise_level": 1.04,
+      "warnings": "None"
+    },
+    {
+      "condition": "noisy_sigma25",
+      "quality_score": 0.7429,
+      "blur_score": 5263.99,
+      "noise_level": 11.15,
+      "warnings": "high_noise"
+    }
+  ]
+}

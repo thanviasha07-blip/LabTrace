@@ -1,0 +1,2496 @@
+{
+    "sample01_new": {
+        "status": "WARNING",
+        "structural_status": "PASS",
+        "scientific_status": "WARNING",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 5,
+            "tables_without_scientific_checks": 0
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 1,
+            "FAIL": 0,
+            "WARNING": 5,
+            "NOT_APPLICABLE": 0
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "PEN001",
+                "status": "WARNING",
+                "message": "Tentative interpretation; arithmetic would pass. T = candidate timing / 10: observed 0.9, expected 0.9 (allowed difference 0.015).",
+                "field_paths": [
+                    "tables[0].rows[0][1]",
+                    "tables[0].rows[0][2]"
+                ],
+                "relation": "T = candidate timing / 10",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "10 sisings (s)"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "r(s)"
+                    }
+                ],
+                "mapping_reason": "Pendulum context and timing labels suggest a period relation, but count/header or timing role needs human confirmation.",
+                "arithmetic_outcome": "PASS",
+                "expected": 0.9,
+                "observed": 0.9,
+                "tolerance": 0.015,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "PEN001",
+                "status": "WARNING",
+                "message": "Tentative interpretation; arithmetic would pass. T = candidate timing / 10: observed 1.27, expected 1.27 (allowed difference 0.015).",
+                "field_paths": [
+                    "tables[0].rows[1][1]",
+                    "tables[0].rows[1][2]"
+                ],
+                "relation": "T = candidate timing / 10",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "10 sisings (s)"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "r(s)"
+                    }
+                ],
+                "mapping_reason": "Pendulum context and timing labels suggest a period relation, but count/header or timing role needs human confirmation.",
+                "arithmetic_outcome": "PASS",
+                "expected": 1.27,
+                "observed": 1.27,
+                "tolerance": 0.015,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "PEN001",
+                "status": "WARNING",
+                "message": "Tentative interpretation; arithmetic would pass. T = candidate timing / 10: observed 1.56, expected 1.56 (allowed difference 0.015).",
+                "field_paths": [
+                    "tables[0].rows[2][1]",
+                    "tables[0].rows[2][2]"
+                ],
+                "relation": "T = candidate timing / 10",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "10 sisings (s)"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "r(s)"
+                    }
+                ],
+                "mapping_reason": "Pendulum context and timing labels suggest a period relation, but count/header or timing role needs human confirmation.",
+                "arithmetic_outcome": "PASS",
+                "expected": 1.56,
+                "observed": 1.56,
+                "tolerance": 0.015,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "PEN001",
+                "status": "WARNING",
+                "message": "Tentative interpretation; arithmetic would pass. T = candidate timing / 10: observed 1.79, expected 1.79 (allowed difference 0.015).",
+                "field_paths": [
+                    "tables[0].rows[3][1]",
+                    "tables[0].rows[3][2]"
+                ],
+                "relation": "T = candidate timing / 10",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "10 sisings (s)"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "r(s)"
+                    }
+                ],
+                "mapping_reason": "Pendulum context and timing labels suggest a period relation, but count/header or timing role needs human confirmation.",
+                "arithmetic_outcome": "PASS",
+                "expected": 1.7899999999999998,
+                "observed": 1.79,
+                "tolerance": 0.015,
+                "absolute_error": 2.220446049250313e-16
+            },
+            {
+                "rule_id": "PEN001",
+                "status": "WARNING",
+                "message": "Tentative interpretation; arithmetic would pass. T = candidate timing / 10: observed 2.01, expected 2.01 (allowed difference 0.015).",
+                "field_paths": [
+                    "tables[0].rows[4][1]",
+                    "tables[0].rows[4][2]"
+                ],
+                "relation": "T = candidate timing / 10",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "10 sisings (s)"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "r(s)"
+                    }
+                ],
+                "mapping_reason": "Pendulum context and timing labels suggest a period relation, but count/header or timing role needs human confirmation.",
+                "arithmetic_outcome": "PASS",
+                "expected": 2.0100000000000002,
+                "observed": 2.01,
+                "tolerance": 0.015,
+                "absolute_error": 4.440892098500626e-16
+            }
+        ]
+    },
+    "sample02_new": {
+        "status": "WARNING",
+        "structural_status": "PASS",
+        "scientific_status": "NOT_APPLICABLE",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 0,
+            "tables_without_scientific_checks": 1
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 1,
+            "FAIL": 0,
+            "WARNING": 0,
+            "NOT_APPLICABLE": 1
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "GEN005",
+                "status": "NOT_APPLICABLE",
+                "message": "No supported scientific relation could be established from these headers.",
+                "field_paths": [
+                    "tables[0].columns"
+                ]
+            }
+        ]
+    },
+    "sample03_new": {
+        "status": "WARNING",
+        "structural_status": "WARNING",
+        "scientific_status": "NOT_APPLICABLE",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 0,
+            "tables_without_scientific_checks": 3
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 3,
+            "FAIL": 0,
+            "WARNING": 3,
+            "NOT_APPLICABLE": 3
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "GEN005",
+                "status": "NOT_APPLICABLE",
+                "message": "No supported scientific relation could be established from these headers.",
+                "field_paths": [
+                    "tables[0].columns"
+                ]
+            },
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[1]"
+                ]
+            },
+            {
+                "rule_id": "GEN005",
+                "status": "NOT_APPLICABLE",
+                "message": "No supported scientific relation could be established from these headers.",
+                "field_paths": [
+                    "tables[1].columns"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[2].rows[1][1]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[2].rows[2][0]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[2].rows[3][0]"
+                ]
+            },
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[2]"
+                ]
+            },
+            {
+                "rule_id": "GEN005",
+                "status": "NOT_APPLICABLE",
+                "message": "No supported scientific relation could be established from these headers.",
+                "field_paths": [
+                    "tables[2].columns"
+                ]
+            }
+        ]
+    },
+    "sample04_new": {
+        "status": "WARNING",
+        "structural_status": "PASS",
+        "scientific_status": "WARNING",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 5,
+            "tables_without_scientific_checks": 0
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 1,
+            "FAIL": 0,
+            "WARNING": 5,
+            "NOT_APPLICABLE": 0
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "LEN001",
+                "status": "WARNING",
+                "message": "Tentative interpretation; arithmetic would pass. Sum = object distance + image distance: observed 62.1, expected 62.1 (allowed difference 0.15).",
+                "field_paths": [
+                    "tables[0].rows[0][1]",
+                    "tables[0].rows[0][2]",
+                    "tables[0].rows[0][3]"
+                ],
+                "relation": "Sum = object distance + image distance",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "sNo Ogject Distance (w) cm"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Image Distamce (v) em"
+                    },
+                    {
+                        "field_path": "tables[0].columns[3]",
+                        "source_text": "x=u+v (cm)"
+                    }
+                ],
+                "mapping_reason": "Distance labels or unit text are OCR-damaged; the explicitly printed u+v expression supports this candidate mapping.",
+                "arithmetic_outcome": "PASS",
+                "expected": 62.1,
+                "observed": 62.1,
+                "tolerance": 0.15,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "LEN001",
+                "status": "WARNING",
+                "message": "Required measurement is not numeric in the declared unit.",
+                "field_paths": [
+                    "tables[0].rows[1][1]",
+                    "tables[0].rows[1][2]",
+                    "tables[0].rows[1][3]"
+                ],
+                "relation": "Sum = object distance + image distance",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "sNo Ogject Distance (w) cm"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Image Distamce (v) em"
+                    },
+                    {
+                        "field_path": "tables[0].columns[3]",
+                        "source_text": "x=u+v (cm)"
+                    }
+                ],
+                "mapping_reason": "Distance labels or unit text are OCR-damaged; the explicitly printed u+v expression supports this candidate mapping."
+            },
+            {
+                "rule_id": "LEN001",
+                "status": "WARNING",
+                "message": "Required measurement is not numeric in the declared unit.",
+                "field_paths": [
+                    "tables[0].rows[2][1]",
+                    "tables[0].rows[2][2]",
+                    "tables[0].rows[2][3]"
+                ],
+                "relation": "Sum = object distance + image distance",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "sNo Ogject Distance (w) cm"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Image Distamce (v) em"
+                    },
+                    {
+                        "field_path": "tables[0].columns[3]",
+                        "source_text": "x=u+v (cm)"
+                    }
+                ],
+                "mapping_reason": "Distance labels or unit text are OCR-damaged; the explicitly printed u+v expression supports this candidate mapping."
+            },
+            {
+                "rule_id": "LEN001",
+                "status": "WARNING",
+                "message": "Required measurement is not numeric in the declared unit.",
+                "field_paths": [
+                    "tables[0].rows[3][1]",
+                    "tables[0].rows[3][2]",
+                    "tables[0].rows[3][3]"
+                ],
+                "relation": "Sum = object distance + image distance",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "sNo Ogject Distance (w) cm"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Image Distamce (v) em"
+                    },
+                    {
+                        "field_path": "tables[0].columns[3]",
+                        "source_text": "x=u+v (cm)"
+                    }
+                ],
+                "mapping_reason": "Distance labels or unit text are OCR-damaged; the explicitly printed u+v expression supports this candidate mapping."
+            },
+            {
+                "rule_id": "LEN001",
+                "status": "WARNING",
+                "message": "Tentative interpretation; arithmetic would pass. Sum = object distance + image distance: observed 89.7, expected 89.7 (allowed difference 0.15).",
+                "field_paths": [
+                    "tables[0].rows[4][1]",
+                    "tables[0].rows[4][2]",
+                    "tables[0].rows[4][3]"
+                ],
+                "relation": "Sum = object distance + image distance",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "sNo Ogject Distance (w) cm"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Image Distamce (v) em"
+                    },
+                    {
+                        "field_path": "tables[0].columns[3]",
+                        "source_text": "x=u+v (cm)"
+                    }
+                ],
+                "mapping_reason": "Distance labels or unit text are OCR-damaged; the explicitly printed u+v expression supports this candidate mapping.",
+                "arithmetic_outcome": "PASS",
+                "expected": 89.7,
+                "observed": 89.7,
+                "tolerance": 0.15,
+                "absolute_error": 0.0
+            }
+        ]
+    },
+    "sample05_new": {
+        "status": "WARNING",
+        "structural_status": "WARNING",
+        "scientific_status": "NOT_APPLICABLE",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 0,
+            "tables_without_scientific_checks": 2
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 2,
+            "FAIL": 0,
+            "WARNING": 27,
+            "NOT_APPLICABLE": 2
+        },
+        "checks": [
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[0][5]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[0][7]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[1][5]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[1][7]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[1][11]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[2][2]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[2][6]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[2][7]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[2][11]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[3][2]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[3][7]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[4][2]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[5][2]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[5][8]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[6][2]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[6][6]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[6][7]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[6][8]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[6][11]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[7][2]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[7][6]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[7][7]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[7][11]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[8][2]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[8][7]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[8][8]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[8][11]"
+                ]
+            },
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "GEN005",
+                "status": "NOT_APPLICABLE",
+                "message": "No supported scientific relation could be established from these headers.",
+                "field_paths": [
+                    "tables[0].columns"
+                ]
+            },
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[1]"
+                ]
+            },
+            {
+                "rule_id": "GEN005",
+                "status": "NOT_APPLICABLE",
+                "message": "No supported scientific relation could be established from these headers.",
+                "field_paths": [
+                    "tables[1].columns"
+                ]
+            }
+        ]
+    },
+    "sample06_new": {
+        "status": "WARNING",
+        "structural_status": "PASS",
+        "scientific_status": "WARNING",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 5,
+            "tables_without_scientific_checks": 0
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 1,
+            "FAIL": 0,
+            "WARNING": 5,
+            "NOT_APPLICABLE": 0
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "LEN001",
+                "status": "WARNING",
+                "message": "Tentative interpretation; arithmetic would pass. Sum = object distance + image distance: observed 62.1, expected 62.1 (allowed difference 0.15).",
+                "field_paths": [
+                    "tables[0].rows[0][1]",
+                    "tables[0].rows[0][2]",
+                    "tables[0].rows[0][3]"
+                ],
+                "relation": "Sum = object distance + image distance",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "sNo Ogject Distance (w) cm"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Image Distamce (v) em"
+                    },
+                    {
+                        "field_path": "tables[0].columns[3]",
+                        "source_text": "x=u+v (cm)"
+                    }
+                ],
+                "mapping_reason": "Distance labels or unit text are OCR-damaged; the explicitly printed u+v expression supports this candidate mapping.",
+                "arithmetic_outcome": "PASS",
+                "expected": 62.1,
+                "observed": 62.1,
+                "tolerance": 0.15,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "LEN001",
+                "status": "WARNING",
+                "message": "Required measurement is not numeric in the declared unit.",
+                "field_paths": [
+                    "tables[0].rows[1][1]",
+                    "tables[0].rows[1][2]",
+                    "tables[0].rows[1][3]"
+                ],
+                "relation": "Sum = object distance + image distance",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "sNo Ogject Distance (w) cm"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Image Distamce (v) em"
+                    },
+                    {
+                        "field_path": "tables[0].columns[3]",
+                        "source_text": "x=u+v (cm)"
+                    }
+                ],
+                "mapping_reason": "Distance labels or unit text are OCR-damaged; the explicitly printed u+v expression supports this candidate mapping."
+            },
+            {
+                "rule_id": "LEN001",
+                "status": "WARNING",
+                "message": "Required measurement is not numeric in the declared unit.",
+                "field_paths": [
+                    "tables[0].rows[2][1]",
+                    "tables[0].rows[2][2]",
+                    "tables[0].rows[2][3]"
+                ],
+                "relation": "Sum = object distance + image distance",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "sNo Ogject Distance (w) cm"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Image Distamce (v) em"
+                    },
+                    {
+                        "field_path": "tables[0].columns[3]",
+                        "source_text": "x=u+v (cm)"
+                    }
+                ],
+                "mapping_reason": "Distance labels or unit text are OCR-damaged; the explicitly printed u+v expression supports this candidate mapping."
+            },
+            {
+                "rule_id": "LEN001",
+                "status": "WARNING",
+                "message": "Required measurement is not numeric in the declared unit.",
+                "field_paths": [
+                    "tables[0].rows[3][1]",
+                    "tables[0].rows[3][2]",
+                    "tables[0].rows[3][3]"
+                ],
+                "relation": "Sum = object distance + image distance",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "sNo Ogject Distance (w) cm"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Image Distamce (v) em"
+                    },
+                    {
+                        "field_path": "tables[0].columns[3]",
+                        "source_text": "x=u+v (cm)"
+                    }
+                ],
+                "mapping_reason": "Distance labels or unit text are OCR-damaged; the explicitly printed u+v expression supports this candidate mapping."
+            },
+            {
+                "rule_id": "LEN001",
+                "status": "WARNING",
+                "message": "Tentative interpretation; arithmetic would pass. Sum = object distance + image distance: observed 89.7, expected 89.7 (allowed difference 0.15).",
+                "field_paths": [
+                    "tables[0].rows[4][1]",
+                    "tables[0].rows[4][2]",
+                    "tables[0].rows[4][3]"
+                ],
+                "relation": "Sum = object distance + image distance",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "sNo Ogject Distance (w) cm"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Image Distamce (v) em"
+                    },
+                    {
+                        "field_path": "tables[0].columns[3]",
+                        "source_text": "x=u+v (cm)"
+                    }
+                ],
+                "mapping_reason": "Distance labels or unit text are OCR-damaged; the explicitly printed u+v expression supports this candidate mapping.",
+                "arithmetic_outcome": "PASS",
+                "expected": 89.7,
+                "observed": 89.7,
+                "tolerance": 0.15,
+                "absolute_error": 0.0
+            }
+        ]
+    },
+    "sample07_new": {
+        "status": "WARNING",
+        "structural_status": "PASS",
+        "scientific_status": "NOT_APPLICABLE",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 0,
+            "tables_without_scientific_checks": 2
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 2,
+            "FAIL": 0,
+            "WARNING": 0,
+            "NOT_APPLICABLE": 2
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "GEN005",
+                "status": "NOT_APPLICABLE",
+                "message": "No supported scientific relation could be established from these headers.",
+                "field_paths": [
+                    "tables[0].columns"
+                ]
+            },
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[1]"
+                ]
+            },
+            {
+                "rule_id": "GEN005",
+                "status": "NOT_APPLICABLE",
+                "message": "No supported scientific relation could be established from these headers.",
+                "field_paths": [
+                    "tables[1].columns"
+                ]
+            }
+        ]
+    },
+    "sample08_new": {
+        "status": "NOT_APPLICABLE",
+        "structural_status": "NOT_APPLICABLE",
+        "scientific_status": "NOT_APPLICABLE",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 0,
+            "tables_without_scientific_checks": 0
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 0,
+            "FAIL": 0,
+            "WARNING": 0,
+            "NOT_APPLICABLE": 1
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "NOT_APPLICABLE",
+                "message": "No tables available; scientific table checks skipped.",
+                "field_paths": [
+                    "tables"
+                ]
+            }
+        ]
+    },
+    "sample09_new": {
+        "status": "WARNING",
+        "structural_status": "WARNING",
+        "scientific_status": "NOT_APPLICABLE",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 0,
+            "tables_without_scientific_checks": 2
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 2,
+            "FAIL": 0,
+            "WARNING": 5,
+            "NOT_APPLICABLE": 2
+        },
+        "checks": [
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[2][2]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[3][0]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[0].rows[3][2]"
+                ]
+            },
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "GEN005",
+                "status": "NOT_APPLICABLE",
+                "message": "No supported scientific relation could be established from these headers.",
+                "field_paths": [
+                    "tables[0].columns"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[1].rows[3][2]"
+                ]
+            },
+            {
+                "rule_id": "GEN002",
+                "status": "WARNING",
+                "message": "Cell is missing or unreadable.",
+                "field_paths": [
+                    "tables[1].rows[3][5]"
+                ]
+            },
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[1]"
+                ]
+            },
+            {
+                "rule_id": "GEN005",
+                "status": "NOT_APPLICABLE",
+                "message": "No supported scientific relation could be established from these headers.",
+                "field_paths": [
+                    "tables[1].columns"
+                ]
+            }
+        ]
+    },
+    "sample10_new": {
+        "status": "NOT_APPLICABLE",
+        "structural_status": "NOT_APPLICABLE",
+        "scientific_status": "NOT_APPLICABLE",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 0,
+            "tables_without_scientific_checks": 0
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 0,
+            "FAIL": 0,
+            "WARNING": 0,
+            "NOT_APPLICABLE": 1
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "NOT_APPLICABLE",
+                "message": "No tables available; scientific table checks skipped.",
+                "field_paths": [
+                    "tables"
+                ]
+            }
+        ]
+    },
+    "sample11_new": {
+        "status": "NOT_APPLICABLE",
+        "structural_status": "NOT_APPLICABLE",
+        "scientific_status": "NOT_APPLICABLE",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 0,
+            "tables_without_scientific_checks": 0
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 0,
+            "FAIL": 0,
+            "WARNING": 0,
+            "NOT_APPLICABLE": 1
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "NOT_APPLICABLE",
+                "message": "No tables available; scientific table checks skipped.",
+                "field_paths": [
+                    "tables"
+                ]
+            }
+        ]
+    },
+    "sample12_new": {
+        "status": "FAIL",
+        "structural_status": "FAIL",
+        "scientific_status": "NOT_APPLICABLE",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 0,
+            "tables_without_scientific_checks": 1
+        },
+        "failed_rules": [
+            "GEN006"
+        ],
+        "summary": {
+            "PASS": 1,
+            "FAIL": 2,
+            "WARNING": 0,
+            "NOT_APPLICABLE": 1
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "GEN006",
+                "status": "FAIL",
+                "message": "Wavelength is not a numeric value in nanometres.",
+                "field_paths": [
+                    "tables[0].rows[0][0]"
+                ]
+            },
+            {
+                "rule_id": "GEN006",
+                "status": "FAIL",
+                "message": "Wavelength is not a numeric value in nanometres.",
+                "field_paths": [
+                    "tables[0].rows[10][0]"
+                ]
+            },
+            {
+                "rule_id": "GEN005",
+                "status": "NOT_APPLICABLE",
+                "message": "No supported scientific relation could be established from these headers.",
+                "field_paths": [
+                    "tables[0].columns"
+                ]
+            }
+        ]
+    },
+    "sample13_new": {
+        "status": "FAIL",
+        "structural_status": "PASS",
+        "scientific_status": "FAIL",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 14,
+            "tentative_checks": 0,
+            "tables_without_scientific_checks": 0
+        },
+        "failed_rules": [
+            "OHM001"
+        ],
+        "summary": {
+            "PASS": 7,
+            "FAIL": 8,
+            "WARNING": 0,
+            "NOT_APPLICABLE": 0
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = adjacent current (mA) / 1000: observed 0, expected 0 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[0][1]",
+                    "tables[0].rows[0][2]"
+                ],
+                "relation": "Current (A) = adjacent current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "mA"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Current A"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.0,
+                "observed": 0.0,
+                "tolerance": 0.001,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "FAIL",
+                "message": "Required measurement is not numeric in the declared unit.",
+                "field_paths": [
+                    "tables[0].rows[1][1]",
+                    "tables[0].rows[1][2]"
+                ],
+                "relation": "Current (A) = adjacent current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "mA"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Current A"
+                    }
+                ]
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "FAIL",
+                "message": "Current (A) = adjacent current (mA) / 1000: observed 0.0201, expected 0.207 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[2][1]",
+                    "tables[0].rows[2][2]"
+                ],
+                "relation": "Current (A) = adjacent current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "mA"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Current A"
+                    }
+                ],
+                "arithmetic_outcome": "FAIL",
+                "expected": 0.207,
+                "observed": 0.0201,
+                "tolerance": 0.001,
+                "absolute_error": 0.18689999999999998
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "FAIL",
+                "message": "Current (A) = adjacent current (mA) / 1000: observed 0.0308, expected 0.0808 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[3][1]",
+                    "tables[0].rows[3][2]"
+                ],
+                "relation": "Current (A) = adjacent current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "mA"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Current A"
+                    }
+                ],
+                "arithmetic_outcome": "FAIL",
+                "expected": 0.0808,
+                "observed": 0.0308,
+                "tolerance": 0.001,
+                "absolute_error": 0.049999999999999996
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "FAIL",
+                "message": "Current (A) = adjacent current (mA) / 1000: observed 0.007, expected 0.407 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[4][1]",
+                    "tables[0].rows[4][2]"
+                ],
+                "relation": "Current (A) = adjacent current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "mA"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Current A"
+                    }
+                ],
+                "arithmetic_outcome": "FAIL",
+                "expected": 0.407,
+                "observed": 0.007,
+                "tolerance": 0.001,
+                "absolute_error": 0.39999999999999997
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = adjacent current (mA) / 1000: observed 0.05, expected 0.05 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[5][1]",
+                    "tables[0].rows[5][2]"
+                ],
+                "relation": "Current (A) = adjacent current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "mA"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Current A"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.05,
+                "observed": 0.05,
+                "tolerance": 0.001,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = adjacent current (mA) / 1000: observed 0.0533, expected 0.0533 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[6][1]",
+                    "tables[0].rows[6][2]"
+                ],
+                "relation": "Current (A) = adjacent current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "mA"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Current A"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.0533,
+                "observed": 0.0533,
+                "tolerance": 0.001,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = adjacent current (mA) / 1000: observed 0, expected 0 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[0][4]",
+                    "tables[0].rows[0][5]"
+                ],
+                "relation": "Current (A) = adjacent current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "mA"
+                    },
+                    {
+                        "field_path": "tables[0].columns[5]",
+                        "source_text": "Current A"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.0,
+                "observed": 0.0,
+                "tolerance": 0.001,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "FAIL",
+                "message": "Required measurement is not numeric in the declared unit.",
+                "field_paths": [
+                    "tables[0].rows[1][4]",
+                    "tables[0].rows[1][5]"
+                ],
+                "relation": "Current (A) = adjacent current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "mA"
+                    },
+                    {
+                        "field_path": "tables[0].columns[5]",
+                        "source_text": "Current A"
+                    }
+                ]
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "FAIL",
+                "message": "Current (A) = adjacent current (mA) / 1000: observed 0.013, expected 0.0197 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[2][4]",
+                    "tables[0].rows[2][5]"
+                ],
+                "relation": "Current (A) = adjacent current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "mA"
+                    },
+                    {
+                        "field_path": "tables[0].columns[5]",
+                        "source_text": "Current A"
+                    }
+                ],
+                "arithmetic_outcome": "FAIL",
+                "expected": 0.0197,
+                "observed": 0.013,
+                "tolerance": 0.001,
+                "absolute_error": 0.006699999999999999
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "FAIL",
+                "message": "Required measurement is not numeric in the declared unit.",
+                "field_paths": [
+                    "tables[0].rows[3][4]",
+                    "tables[0].rows[3][5]"
+                ],
+                "relation": "Current (A) = adjacent current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "mA"
+                    },
+                    {
+                        "field_path": "tables[0].columns[5]",
+                        "source_text": "Current A"
+                    }
+                ]
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = adjacent current (mA) / 1000: observed 0.0409, expected 0.0409 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[4][4]",
+                    "tables[0].rows[4][5]"
+                ],
+                "relation": "Current (A) = adjacent current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "mA"
+                    },
+                    {
+                        "field_path": "tables[0].columns[5]",
+                        "source_text": "Current A"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.0409,
+                "observed": 0.0409,
+                "tolerance": 0.001,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = adjacent current (mA) / 1000: observed 0.0514, expected 0.0514 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[5][4]",
+                    "tables[0].rows[5][5]"
+                ],
+                "relation": "Current (A) = adjacent current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "mA"
+                    },
+                    {
+                        "field_path": "tables[0].columns[5]",
+                        "source_text": "Current A"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.0514,
+                "observed": 0.0514,
+                "tolerance": 0.001,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "FAIL",
+                "message": "Current (A) = adjacent current (mA) / 1000: observed 0.0803, expected 0.0553 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[6][4]",
+                    "tables[0].rows[6][5]"
+                ],
+                "relation": "Current (A) = adjacent current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "mA"
+                    },
+                    {
+                        "field_path": "tables[0].columns[5]",
+                        "source_text": "Current A"
+                    }
+                ],
+                "arithmetic_outcome": "FAIL",
+                "expected": 0.055299999999999995,
+                "observed": 0.0803,
+                "tolerance": 0.001,
+                "absolute_error": 0.025
+            }
+        ]
+    },
+    "sample14_new": {
+        "status": "PASS",
+        "structural_status": "PASS",
+        "scientific_status": "PASS",
+        "review_required": false,
+        "coverage": {
+            "definite_checks": 5,
+            "tentative_checks": 0,
+            "tables_without_scientific_checks": 0
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 6,
+            "FAIL": 0,
+            "WARNING": 0,
+            "NOT_APPLICABLE": 0
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "OHM002",
+                "status": "PASS",
+                "message": "Resistance = voltage / current (A): observed 2, expected 2 (allowed difference 0.05).",
+                "field_paths": [
+                    "tables[0].rows[0][4]",
+                    "tables[0].rows[0][2]",
+                    "tables[0].rows[0][5]"
+                ],
+                "relation": "Resistance = voltage / current (A)",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "Voltmeter Readings V (volt) Corrected"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Ammeter Readings 1 (Ampere) Corrected"
+                    },
+                    {
+                        "field_path": "tables[0].columns[5]",
+                        "source_text": "V/I = R"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 2.0,
+                "observed": 2.0,
+                "tolerance": 0.05,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "OHM002",
+                "status": "PASS",
+                "message": "Resistance = voltage / current (A): observed 2, expected 2 (allowed difference 0.05).",
+                "field_paths": [
+                    "tables[0].rows[1][4]",
+                    "tables[0].rows[1][2]",
+                    "tables[0].rows[1][5]"
+                ],
+                "relation": "Resistance = voltage / current (A)",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "Voltmeter Readings V (volt) Corrected"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Ammeter Readings 1 (Ampere) Corrected"
+                    },
+                    {
+                        "field_path": "tables[0].columns[5]",
+                        "source_text": "V/I = R"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 2.0,
+                "observed": 2.0,
+                "tolerance": 0.05,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "OHM002",
+                "status": "PASS",
+                "message": "Resistance = voltage / current (A): observed 2, expected 2 (allowed difference 0.05).",
+                "field_paths": [
+                    "tables[0].rows[2][4]",
+                    "tables[0].rows[2][2]",
+                    "tables[0].rows[2][5]"
+                ],
+                "relation": "Resistance = voltage / current (A)",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "Voltmeter Readings V (volt) Corrected"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Ammeter Readings 1 (Ampere) Corrected"
+                    },
+                    {
+                        "field_path": "tables[0].columns[5]",
+                        "source_text": "V/I = R"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 2.0,
+                "observed": 2.0,
+                "tolerance": 0.05,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "OHM002",
+                "status": "PASS",
+                "message": "Resistance = voltage / current (A): observed 2.11, expected 2.1052632 (allowed difference 0.05).",
+                "field_paths": [
+                    "tables[0].rows[3][4]",
+                    "tables[0].rows[3][2]",
+                    "tables[0].rows[3][5]"
+                ],
+                "relation": "Resistance = voltage / current (A)",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "Voltmeter Readings V (volt) Corrected"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Ammeter Readings 1 (Ampere) Corrected"
+                    },
+                    {
+                        "field_path": "tables[0].columns[5]",
+                        "source_text": "V/I = R"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 2.1052631578947367,
+                "observed": 2.11,
+                "tolerance": 0.05,
+                "absolute_error": 0.00473684210526315
+            },
+            {
+                "rule_id": "OHM002",
+                "status": "PASS",
+                "message": "Resistance = voltage / current (A): observed 2.17, expected 2.173913 (allowed difference 0.05).",
+                "field_paths": [
+                    "tables[0].rows[4][4]",
+                    "tables[0].rows[4][2]",
+                    "tables[0].rows[4][5]"
+                ],
+                "relation": "Resistance = voltage / current (A)",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "Voltmeter Readings V (volt) Corrected"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Ammeter Readings 1 (Ampere) Corrected"
+                    },
+                    {
+                        "field_path": "tables[0].columns[5]",
+                        "source_text": "V/I = R"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 2.173913043478261,
+                "observed": 2.17,
+                "tolerance": 0.05,
+                "absolute_error": 0.003913043478261269
+            }
+        ]
+    },
+    "sample15_new": {
+        "status": "WARNING",
+        "structural_status": "PASS",
+        "scientific_status": "PASS",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 14,
+            "tentative_checks": 0,
+            "tables_without_scientific_checks": 1
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 17,
+            "FAIL": 0,
+            "WARNING": 0,
+            "NOT_APPLICABLE": 1
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = current (mA) / 1000: observed 0.005, expected 0.00513 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[0][1]",
+                    "tables[0].rows[0][2]"
+                ],
+                "relation": "Current (A) = current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "Current (mA)"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Current (A)"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.00513,
+                "observed": 0.005,
+                "tolerance": 0.001,
+                "absolute_error": 0.0001299999999999999
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = current (mA) / 1000: observed 0.01, expected 0.01026 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[1][1]",
+                    "tables[0].rows[1][2]"
+                ],
+                "relation": "Current (A) = current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "Current (mA)"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Current (A)"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.01026,
+                "observed": 0.01,
+                "tolerance": 0.001,
+                "absolute_error": 0.0002599999999999998
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = current (mA) / 1000: observed 0.015, expected 0.01536 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[2][1]",
+                    "tables[0].rows[2][2]"
+                ],
+                "relation": "Current (A) = current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "Current (mA)"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Current (A)"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.015359999999999999,
+                "observed": 0.015,
+                "tolerance": 0.001,
+                "absolute_error": 0.0003599999999999992
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = current (mA) / 1000: observed 0.02, expected 0.02052 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[3][1]",
+                    "tables[0].rows[3][2]"
+                ],
+                "relation": "Current (A) = current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "Current (mA)"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Current (A)"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.02052,
+                "observed": 0.02,
+                "tolerance": 0.001,
+                "absolute_error": 0.0005199999999999996
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = current (mA) / 1000: observed 0.025, expected 0.02565 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[4][1]",
+                    "tables[0].rows[4][2]"
+                ],
+                "relation": "Current (A) = current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "Current (mA)"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Current (A)"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.02565,
+                "observed": 0.025,
+                "tolerance": 0.001,
+                "absolute_error": 0.0006499999999999978
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = current (mA) / 1000: observed 0.03, expected 0.03078 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[5][1]",
+                    "tables[0].rows[5][2]"
+                ],
+                "relation": "Current (A) = current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "Current (mA)"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Current (A)"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.030780000000000002,
+                "observed": 0.03,
+                "tolerance": 0.001,
+                "absolute_error": 0.0007800000000000029
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = current (mA) / 1000: observed 0.035, expected 0.03591 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[0].rows[6][1]",
+                    "tables[0].rows[6][2]"
+                ],
+                "relation": "Current (A) = current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[1]",
+                        "source_text": "Current (mA)"
+                    },
+                    {
+                        "field_path": "tables[0].columns[2]",
+                        "source_text": "Current (A)"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.03591,
+                "observed": 0.035,
+                "tolerance": 0.001,
+                "absolute_error": 0.0009099999999999941
+            },
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[1]"
+                ]
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = current (mA) / 1000: observed 0.009, expected 0.00961 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[1].rows[0][1]",
+                    "tables[1].rows[0][2]"
+                ],
+                "relation": "Current (A) = current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[1].columns[1]",
+                        "source_text": "Current (mA)"
+                    },
+                    {
+                        "field_path": "tables[1].columns[2]",
+                        "source_text": "Current (A)"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.009609999999999999,
+                "observed": 0.009,
+                "tolerance": 0.001,
+                "absolute_error": 0.0006099999999999994
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = current (mA) / 1000: observed 0.019, expected 0.01922 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[1].rows[1][1]",
+                    "tables[1].rows[1][2]"
+                ],
+                "relation": "Current (A) = current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[1].columns[1]",
+                        "source_text": "Current (mA)"
+                    },
+                    {
+                        "field_path": "tables[1].columns[2]",
+                        "source_text": "Current (A)"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.019219999999999998,
+                "observed": 0.019,
+                "tolerance": 0.001,
+                "absolute_error": 0.00021999999999999797
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = current (mA) / 1000: observed 0.029, expected 0.02883 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[1].rows[2][1]",
+                    "tables[1].rows[2][2]"
+                ],
+                "relation": "Current (A) = current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[1].columns[1]",
+                        "source_text": "Current (mA)"
+                    },
+                    {
+                        "field_path": "tables[1].columns[2]",
+                        "source_text": "Current (A)"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.028829999999999998,
+                "observed": 0.029,
+                "tolerance": 0.001,
+                "absolute_error": 0.00017000000000000348
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = current (mA) / 1000: observed 0.038, expected 0.03844 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[1].rows[3][1]",
+                    "tables[1].rows[3][2]"
+                ],
+                "relation": "Current (A) = current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[1].columns[1]",
+                        "source_text": "Current (mA)"
+                    },
+                    {
+                        "field_path": "tables[1].columns[2]",
+                        "source_text": "Current (A)"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.038439999999999995,
+                "observed": 0.038,
+                "tolerance": 0.001,
+                "absolute_error": 0.00043999999999999595
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = current (mA) / 1000: observed 0.048, expected 0.04805 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[1].rows[4][1]",
+                    "tables[1].rows[4][2]"
+                ],
+                "relation": "Current (A) = current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[1].columns[1]",
+                        "source_text": "Current (mA)"
+                    },
+                    {
+                        "field_path": "tables[1].columns[2]",
+                        "source_text": "Current (A)"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.048049999999999995,
+                "observed": 0.048,
+                "tolerance": 0.001,
+                "absolute_error": 4.999999999999449e-05
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = current (mA) / 1000: observed 0.057, expected 0.05769 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[1].rows[5][1]",
+                    "tables[1].rows[5][2]"
+                ],
+                "relation": "Current (A) = current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[1].columns[1]",
+                        "source_text": "Current (mA)"
+                    },
+                    {
+                        "field_path": "tables[1].columns[2]",
+                        "source_text": "Current (A)"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.05769,
+                "observed": 0.057,
+                "tolerance": 0.001,
+                "absolute_error": 0.0006899999999999962
+            },
+            {
+                "rule_id": "OHM001",
+                "status": "PASS",
+                "message": "Current (A) = current (mA) / 1000: observed 0.067, expected 0.0673 (allowed difference 0.001).",
+                "field_paths": [
+                    "tables[1].rows[6][1]",
+                    "tables[1].rows[6][2]"
+                ],
+                "relation": "Current (A) = current (mA) / 1000",
+                "mapping_status": "explicit",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[1].columns[1]",
+                        "source_text": "Current (mA)"
+                    },
+                    {
+                        "field_path": "tables[1].columns[2]",
+                        "source_text": "Current (A)"
+                    }
+                ],
+                "arithmetic_outcome": "PASS",
+                "expected": 0.0673,
+                "observed": 0.067,
+                "tolerance": 0.001,
+                "absolute_error": 0.0002999999999999947
+            },
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[2]"
+                ]
+            },
+            {
+                "rule_id": "GEN005",
+                "status": "NOT_APPLICABLE",
+                "message": "No supported scientific relation could be established from these headers.",
+                "field_paths": [
+                    "tables[2].columns"
+                ]
+            }
+        ]
+    },
+    "sample16_new": {
+        "status": "WARNING",
+        "structural_status": "PASS",
+        "scientific_status": "NOT_APPLICABLE",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 0,
+            "tables_without_scientific_checks": 1
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 1,
+            "FAIL": 0,
+            "WARNING": 0,
+            "NOT_APPLICABLE": 1
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "GEN005",
+                "status": "NOT_APPLICABLE",
+                "message": "No supported scientific relation could be established from these headers.",
+                "field_paths": [
+                    "tables[0].columns"
+                ]
+            }
+        ]
+    },
+    "sample17_new": {
+        "status": "WARNING",
+        "structural_status": "PASS",
+        "scientific_status": "NOT_APPLICABLE",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 0,
+            "tables_without_scientific_checks": 1
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 1,
+            "FAIL": 0,
+            "WARNING": 0,
+            "NOT_APPLICABLE": 1
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "GEN005",
+                "status": "NOT_APPLICABLE",
+                "message": "No supported scientific relation could be established from these headers.",
+                "field_paths": [
+                    "tables[0].columns"
+                ]
+            }
+        ]
+    },
+    "sample18_new": {
+        "status": "WARNING",
+        "structural_status": "PASS",
+        "scientific_status": "NOT_APPLICABLE",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 0,
+            "tables_without_scientific_checks": 1
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 1,
+            "FAIL": 0,
+            "WARNING": 0,
+            "NOT_APPLICABLE": 1
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "GEN005",
+                "status": "NOT_APPLICABLE",
+                "message": "No supported scientific relation could be established from these headers.",
+                "field_paths": [
+                    "tables[0].columns"
+                ]
+            }
+        ]
+    },
+    "sample19_new": {
+        "status": "WARNING",
+        "structural_status": "PASS",
+        "scientific_status": "NOT_APPLICABLE",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 0,
+            "tables_without_scientific_checks": 1
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 1,
+            "FAIL": 0,
+            "WARNING": 0,
+            "NOT_APPLICABLE": 1
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "GEN005",
+                "status": "NOT_APPLICABLE",
+                "message": "No supported scientific relation could be established from these headers.",
+                "field_paths": [
+                    "tables[0].columns"
+                ]
+            }
+        ]
+    },
+    "sample20_new": {
+        "status": "WARNING",
+        "structural_status": "PASS",
+        "scientific_status": "WARNING",
+        "review_required": true,
+        "coverage": {
+            "definite_checks": 0,
+            "tentative_checks": 6,
+            "tables_without_scientific_checks": 0
+        },
+        "failed_rules": [],
+        "summary": {
+            "PASS": 1,
+            "FAIL": 0,
+            "WARNING": 6,
+            "NOT_APPLICABLE": 0
+        },
+        "checks": [
+            {
+                "rule_id": "GEN003",
+                "status": "PASS",
+                "message": "All row widths match the headers.",
+                "field_paths": [
+                    "tables[0]"
+                ]
+            },
+            {
+                "rule_id": "PEN001",
+                "status": "WARNING",
+                "message": "Required measurement is not numeric in the declared unit.",
+                "field_paths": [
+                    "tables[0].rows[0][3]",
+                    "tables[0].rows[0][4]"
+                ],
+                "relation": "T = candidate timing / 20",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[3]",
+                        "source_text": "taveragl"
+                    },
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "T/s"
+                    }
+                ],
+                "mapping_reason": "Pendulum context and timing labels suggest a period relation, but count/header or timing role needs human confirmation."
+            },
+            {
+                "rule_id": "PEN001",
+                "status": "WARNING",
+                "message": "Tentative interpretation; arithmetic would pass. T = candidate timing / 20: observed 1.16, expected 1.16 (allowed difference 0.015).",
+                "field_paths": [
+                    "tables[0].rows[1][3]",
+                    "tables[0].rows[1][4]"
+                ],
+                "relation": "T = candidate timing / 20",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[3]",
+                        "source_text": "taveragl"
+                    },
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "T/s"
+                    }
+                ],
+                "mapping_reason": "Pendulum context and timing labels suggest a period relation, but count/header or timing role needs human confirmation.",
+                "arithmetic_outcome": "PASS",
+                "expected": 1.16,
+                "observed": 1.16,
+                "tolerance": 0.015,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "PEN001",
+                "status": "WARNING",
+                "message": "Tentative interpretation; arithmetic would pass. T = candidate timing / 20: observed 1.31, expected 1.31 (allowed difference 0.015).",
+                "field_paths": [
+                    "tables[0].rows[2][3]",
+                    "tables[0].rows[2][4]"
+                ],
+                "relation": "T = candidate timing / 20",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[3]",
+                        "source_text": "taveragl"
+                    },
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "T/s"
+                    }
+                ],
+                "mapping_reason": "Pendulum context and timing labels suggest a period relation, but count/header or timing role needs human confirmation.",
+                "arithmetic_outcome": "PASS",
+                "expected": 1.31,
+                "observed": 1.31,
+                "tolerance": 0.015,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "PEN001",
+                "status": "WARNING",
+                "message": "Tentative interpretation; arithmetic would pass. T = candidate timing / 20: observed 1.45, expected 1.45 (allowed difference 0.015).",
+                "field_paths": [
+                    "tables[0].rows[3][3]",
+                    "tables[0].rows[3][4]"
+                ],
+                "relation": "T = candidate timing / 20",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[3]",
+                        "source_text": "taveragl"
+                    },
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "T/s"
+                    }
+                ],
+                "mapping_reason": "Pendulum context and timing labels suggest a period relation, but count/header or timing role needs human confirmation.",
+                "arithmetic_outcome": "PASS",
+                "expected": 1.45,
+                "observed": 1.45,
+                "tolerance": 0.015,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "PEN001",
+                "status": "WARNING",
+                "message": "Tentative interpretation; arithmetic would pass. T = candidate timing / 20: observed 1.6, expected 1.6 (allowed difference 0.015).",
+                "field_paths": [
+                    "tables[0].rows[4][3]",
+                    "tables[0].rows[4][4]"
+                ],
+                "relation": "T = candidate timing / 20",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[3]",
+                        "source_text": "taveragl"
+                    },
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "T/s"
+                    }
+                ],
+                "mapping_reason": "Pendulum context and timing labels suggest a period relation, but count/header or timing role needs human confirmation.",
+                "arithmetic_outcome": "PASS",
+                "expected": 1.6,
+                "observed": 1.6,
+                "tolerance": 0.015,
+                "absolute_error": 0.0
+            },
+            {
+                "rule_id": "PEN001",
+                "status": "WARNING",
+                "message": "Tentative interpretation; arithmetic would pass. T = candidate timing / 20: observed 1.7, expected 1.7 (allowed difference 0.015).",
+                "field_paths": [
+                    "tables[0].rows[5][3]",
+                    "tables[0].rows[5][4]"
+                ],
+                "relation": "T = candidate timing / 20",
+                "mapping_status": "tentative",
+                "header_evidence": [
+                    {
+                        "field_path": "tables[0].columns[3]",
+                        "source_text": "taveragl"
+                    },
+                    {
+                        "field_path": "tables[0].columns[4]",
+                        "source_text": "T/s"
+                    }
+                ],
+                "mapping_reason": "Pendulum context and timing labels suggest a period relation, but count/header or timing role needs human confirmation.",
+                "arithmetic_outcome": "PASS",
+                "expected": 1.7,
+                "observed": 1.7,
+                "tolerance": 0.015,
+                "absolute_error": 0.0
+            }
+        ]
+    }
+}

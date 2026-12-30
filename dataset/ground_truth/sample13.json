@@ -1,0 +1,123 @@
+{
+    "experiment_name": "Ohm’s Law",
+    "date": null,
+    "aim": null,
+    "equipment": [],
+    "method": [],
+    "tables": [
+        {
+            "title": "Table 1: 200 Ω Resistor",
+            "columns": [
+                "Voltage (V)",
+                "Current (mA)",
+                "Current (A)"
+            ],
+            "rows": [
+                [
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    2,
+                    10.2,
+                    0.0102
+                ],
+                [
+                    4,
+                    20.7,
+                    0.0207
+                ],
+                [
+                    6,
+                    30.8,
+                    0.0308
+                ],
+                [
+                    8,
+                    40.7,
+                    0.0407
+                ],
+                [
+                    10,
+                    50,
+                    0.05
+                ],
+                [
+                    11,
+                    53.3,
+                    0.0533
+                ]
+            ]
+        },
+        {
+            "title": "Table 2: 100 Ω Resistor",
+            "columns": [
+                "Voltage (V)",
+                "Current (mA)",
+                "Current (A)"
+            ],
+            "rows": [
+                [
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    1,
+                    9.7,
+                    0.0097
+                ],
+                [
+                    2,
+                    19.8,
+                    0.0198
+                ],
+                [
+                    3,
+                    30.5,
+                    0.0305
+                ],
+                [
+                    4,
+                    40.9,
+                    0.0409
+                ],
+                [
+                    5,
+                    51.4,
+                    0.0514
+                ],
+                [
+                    5.5,
+                    55.3,
+                    0.0553
+                ]
+            ]
+        },
+        {
+            "title": null,
+            "columns": [
+                "Nominal value",
+                "Measured value (Ω)",
+                "% Error"
+            ],
+            "rows": [
+                [
+                    "200 Ω Resistor",
+                    3,
+                    -0.975
+                ],
+                [
+                    "100 Ω Resistor",
+                    10,
+                    -0.9
+                ]
+            ]
+        }
+    ],
+    "calculations": [],
+    "result": null,
+    "precautions": [],
+    "errors": []
+}

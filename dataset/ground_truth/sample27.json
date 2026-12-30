@@ -1,0 +1,55 @@
+{
+  "experiment_name": "Vernier Calipers",
+  "date": "29 Dec 2026",
+  "aim": "Measure cylinder diameter using Vernier calipers (LC = 0.01 cm).",
+  "equipment": [
+    "Vernier calipers",
+    "Metal cylinder"
+  ],
+  "method": [
+    "Record MSR, VSR, fractional reading n*LC, and total reading."
+  ],
+  "tables": [
+    {
+      "title": "Vernier Calipers Readings (LC = 0.01 cm)",
+      "columns": [
+        "S.No",
+        "MSR a (cm)",
+        "Vernier coincidence (n)",
+        "Fractional reading b = n x LC (cm)",
+        "Total reading a+b (cm)"
+      ],
+      "rows": [
+        [
+          1,
+          2.3,
+          4,
+          0.04,
+          2.34
+        ],
+        [
+          2,
+          2.3,
+          5,
+          0.05,
+          2.35
+        ],
+        [
+          3,
+          2.3,
+          4,
+          0.04,
+          2.34
+        ]
+      ]
+    }
+  ],
+  "calculations": [
+    "Total = MSR + VSR * LC"
+  ],
+  "result": "Mean diameter is 2.343 cm.",
+  "precautions": [
+    "Check zero error before measuring."
+  ],
+  "errors": []
+}
