@@ -226,3 +226,10 @@ __pycache__/
 .DS_Store
 .env
 .pytest_cache/
+
+# LabTrace generated artifacts
+/.venv-*/
+/outputs/
+/dataset/mnist/
+/models/
+

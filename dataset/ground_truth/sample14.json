@@ -1,0 +1,66 @@
+{
+    "experiment_name": null,
+    "date": null,
+    "aim": null,
+    "equipment": [],
+    "method": [],
+    "tables": [
+        {
+            "title": null,
+            "columns": [
+                "S.No.",
+                "Ammeter Readings I (Ampere) Observed",
+                "Ammeter Readings I (Ampere) Corrected",
+                "Voltmeter Readings V (volt) Observed",
+                "Voltmeter Readings V (volt) Corrected",
+                "V/I = R"
+            ],
+            "rows": [
+                [
+                    1,
+                    "5 × 0.05 = 0.25 A",
+                    0.25,
+                    "10 × 0.05 = 0.50 V",
+                    0.5,
+                    2
+                ],
+                [
+                    2,
+                    "10 × 0.05 = 0.50 A",
+                    0.5,
+                    "20 × 0.05 = 1.00 V",
+                    1,
+                    2
+                ],
+                [
+                    3,
+                    "15 × 0.05 = 0.75 A",
+                    0.75,
+                    "30 × 0.05 = 1.50 V",
+                    1.5,
+                    2
+                ],
+                [
+                    4,
+                    "19 × 0.05 = 0.95 A",
+                    0.95,
+                    "40 × 0.05 = 2.00 V",
+                    2,
+                    2.11
+                ],
+                [
+                    5,
+                    "23 × 0.05 = 1.15 A",
+                    1.15,
+                    "50 × 0.05 = 2.50 V",
+                    2.5,
+                    2.17
+                ]
+            ]
+        }
+    ],
+    "calculations": [],
+    "result": null,
+    "precautions": [],
+    "errors": []
+}

@@ -1,0 +1,34 @@
+{
+    "experiment_name": null,
+    "date": null,
+    "aim": null,
+    "equipment": [],
+    "method": [],
+    "tables": [
+        {
+            "title": "Observation Table",
+            "columns": [
+                "Serial number",
+                "Object distance u (cm)",
+                "Image distance v (cm)",
+                "x = u + v (cm)",
+                "y = u * v (cm^2)",
+                "f = y/x (cm)"
+            ],
+            "rows": [
+                [1, 30.0, 32.1, 62.1, 963, 15.5],
+                [2, 40.0, 25.3, 65.3, 1012, 15.4],
+                [3, 50.0, 22.2, 72.2, 1110, 15.3],
+                [4, 60.0, 20.5, 80.5, 1231, 15.2],
+                [5, 70.0, 19.7, 89.7, 1397, 15.5]
+            ]
+        }
+    ],
+    "calculations": [
+        "S = change in y / change in x",
+        "f = S * 10 = 15 cm"
+    ],
+    "result": "The focal length of the given convex lens is 15.4 cm.",
+    "precautions": [],
+    "errors": []
+}
